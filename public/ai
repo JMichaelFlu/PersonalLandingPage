@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Policy Page</title>
+    <meta name="description"
+        content="My personal stance on the use of Artificial Intelligence (AI) products, chatbots, and LLMs with clear definitions when, where, and how they are utilized in producing the content on this site and its pages.">
+    <link rel="canonical" href="https://fluharty.link/ai">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="AI Policy Page">
+    <meta property="og:description" content="My personal stance on the use of Artificial Intelligence (AI) products, chatbots, and LLMs with clear definitions when, where, and how they are utilized in producing the content on this site and its pages.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://fluharty.link/social-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Digital Avatar Representation of Jacob Fluharty standing in the alley to guide visitors">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="theme-color" content="#1f1d1b">
+    <link rel="preload" href="/fonts/tilt-neon.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <div class="wall page">
+        <header class="page-header">
+            <a class="back-link" href="/">← Head back to the alley</a>
+            <div class="neon-sign neon-sign--pink">
+
+    <h1><span class="neon-block neon-block--long">AI<span class="flicker">Poli</span>cy Page</span></h1>
+            </div>
+            <p class="page-stamp">Inspired by the <a href="https://www.bydamo.la/p/ai-manifesto?utm_source=publication-search" target="_blank" rel="nofollow">/ai manifesto</a> of Damola Morenikeji.</p> 
+                <br>
+                <p> last updated <time datetime="2026-12-10">12/10/2026</time></p>
+        </header>
+
+        <div class="hyper" aria-hidden="true">
+            <div class="hyper-strip hyper-strip--thin"></div>
+        </div>
+
+        <main id="main-content">
+            <article class="notes">
+                 <section class="note">
+                    <h2>Why This Page Exists</h2>
+                    <p>Here is my transparent presentation of the tools I used, why I chose to use them, and some thoughts on the future of AI and human cognition. This "document" covers all of the pages contained within the "fluharty.link" domain, and the subdomain, "garden.fluharty.com", including all notes, images, and elements contained within. It is not a commentary on my personal use cases or making judgement calls on those folks who may or may not use these tools in their own professional or personal workflows. It is simply to show how the content you are consuming here on this personal domain was AI assisted/generated, and where it was not, so you can make the choice in line with your personal ethics to consume.
+  </p>
+                </section>
+
+      <article class="notes">
+            <section class="note">
+                    <h2>First, the Bread and Butter--Notes and Other Writing</h2>
+                    <p>Any and all writing that is presented as being my words were written by me. This includes posts on the Feed, Notes in the garden, and the individual copy on the slash pages to list a few examples. I do not use generative AI to create pieces of writing from scratch that are then published as my own. What I do use AI tools to help me with are things like:</p>
+  <ul>
+  <li>Brainstorming ideas and organizing my stream of consciousness writing into workable outlines</li>
+  <li>Second</li>
+  <li>Third</li>
+  </ul>
+                    <p>The "Hit Counter" is a tiny Cloudflare Pages Function that asks Cloudflare how many
+                        visits the alley got in the last 30 days, so the counter on the homepage shows a real number (rounded up to the next hundred place).</p>
+                    <p>If you want to see the code for yourself, go to <a href="https://github.com/JMichaelFlu/PersonalLandingPage">this Github repository</a>, and take a look under the hood. In line with an open source mentality and philosophy, there is no associated license with any part of the main alley.</p>
+                </section>
