@@ -12,7 +12,7 @@ Jacob Fluharty's personal site: a small front door to the digital garden and the
 ## Site Structure
 
 1. **index.html** (`/`): "Fluharty Alley" neon sign, two poster doors (Garden, Now), Hypercolor strip, "reach me" stickers, "find me elsewhere" list, IndieWeb Webring strip, xerox footer. Carries the h-card and JSON-LD Person data.
-   - The `<body class="h-card">` is the representative h-card (its `u-url u-uid` is the homepage). The IndieWeb Webring builds Jacob's profile from it: `p-name` (footer), `p-note` (the tagline), `u-photo` (a `<data>` pointing at profile.jpg, a 400x400 crop of Jacob's illustrated portrait; the JSON-LD `image` uses the same file). To change the photo, replace profile.jpg with another square image under the same name. Changing any of these means re-signing in at the ring so it re-reads the profile.
+   - The `<body class="h-card">` is the representative h-card (its `u-url u-uid` is the homepage). The IndieWeb Webring builds Jacob's profile from it: `p-name` (footer), `p-note` (the tagline), `u-photo` (a `<data>` pointing at AvatarProfilePhoto.png, Jacob's avatar portrait from December 2026; the JSON-LD `image` uses the same file). To change the photo, replace AvatarProfilePhoto.png with another square image under the same name, resized to 400x400 and kept small (it is a 256-color PNG, about 47 KB; the original upload was 1024x1024 and 1.5 MB). Changing any of these means re-signing in at the ring so it re-reads the profile.
 2. **now.html** (`/now`): Life, Reading, Listening, Working On. Update the `page-stamp` date when editing, and keep the `<time datetime="YYYY-MM-DD">` attribute matching the visible date: search engines (and the planned feed) read the attribute, not the text.
 3. **colophon.html** (`/colophon`): stack, hosting, AI help, look, palette, type + licenses, privacy, accessibility, page weight, IndieWeb bits, changelog. Update its changelog and `page-stamp` date with every version below, and re-check facts there whenever hosting, fonts, analytics, or page weight change.
 4. **privacy.html** (`/privacy`): what the site collects. Update it whenever analytics, fonts, or third-party requests change.
@@ -96,7 +96,7 @@ Mobile first: one narrow column. Breakpoints at the end of style.css:
 - `public/.htaccess` does the same on cPanel and only matters while NixiHost is a fallback. Delete it once NixiHost is retired.
 - Local preview: `python3 scripts/serve.py` serves `public/` with the same clean-URL and 404 behavior.
 - Email (Proton MX/SPF/DKIM/DMARC) and the Bluesky `_atproto` record live in Cloudflare DNS and are independent of web hosting. Never touch them when moving sites.
-- Cloudflare adds scripts at its edge that never appear in this repo: bot protection (`/cdn-cgi/challenge-platform`, may set a `cf_clearance` cookie), email obfuscation (`email-decode.min.js`), and Web Analytics. **Google tag gateway must stay off** (it re-injected the old GTM container in November 2026). Audit what visitors really get with a real browser (Playwright), not curl: Cloudflare only injects into browser-like requests.
+- Cloudflare adds scripts at its edge that never appear in this repo: bot protection (`/cdn-cgi/challenge-platform`, may set a `cf_clearance` cookie), email obfuscation (`email-decode.min.js`), and Web Analytics. **Google tag gateway must stay off** (it re-injected the old GTM container in November 2026). **Hotlink Protection (Scrape Shield) must stay off**: it was on from January 2026 and answered every image request from another site with a 403 (error 1011), which broke the avatar on the IndieWeb Webring, the 88x31 button snippet, and possibly link-preview images. Jacob turned it off in December 2026; Pages bandwidth is unlimited, so it bought nothing. Audit what visitors really get with a real browser (Playwright), not curl: Cloudflare only injects into browser-like requests.
 
 ## File Structure
 ```
@@ -110,7 +110,8 @@ Mobile first: one narrow column. Breakpoints at the end of style.css:
 │   ├── fonts/               # self-hosted woff2 + licenses/
 │   ├── favicon.svg          # orange neon bear on a grid sign (Jacob's, December 2026); SVG wrapping pictures shrunk to 256 px
 │   ├── apple-touch-icon.png # 180x180 PNG rendered from favicon.svg, for phone home screens
-│   ├── profile.jpg          # 400x400 profile photo (h-card u-photo, JSON-LD image)
+│   ├── AvatarProfilePhoto.png # 400x400 profile photo (h-card u-photo, JSON-LD image, IndieWeb Webring profile)
+│   ├── profile.jpg          # 400x400 older portrait crop; still used by EmailSignatureRAW, so don't delete it without updating the signature
 │   ├── social-preview.jpg   # 1200x630 OG image (the alley illustration)
 │   ├── sitemap.xml, robots.txt
 │   └── .htaccess            # cPanel-only fallback; Pages ignores it
@@ -154,6 +155,7 @@ Status: **next** (agreed, not started), **later** (agreed, waiting on something)
 - **done: IndieWeb Webring** (November 2026): Jacob signed in with GitHub as the authenticator; strip on the homepage. Other rings and other people's 88x31 buttons can follow.
 
 ## Version History
+- **v4.10** (December 2026): AvatarProfilePhoto.png shrunk from 1024x1024 / 1.5 MB to 400x400 / 47 KB; Cloudflare Hotlink Protection turned off so other sites (the webring, people using the 88x31 button) can show our images
 - **v4.9** (November 2026): profile photo (illustrated portrait) for the h-card and JSON-LD; fixed a trailing comma that made the JSON-LD invalid
 - **v4.8** (November 2026): joined the IndieWeb Webring (homepage strip); h-card gains p-note and u-photo for the ring profile
 - **v4.7** (November 2026): /links page (blogroll with draft one-liners, OPML, 88x31 button, webrings placeholder); Links added to the homepage footer
