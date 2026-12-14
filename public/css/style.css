@@ -338,6 +338,16 @@ code {
 
 .poster--lime .poster-cta { color: #fff; }
 
+/* door no. 3 (Slash Gallery): orange paper, ink text */
+.poster--orange .poster-card {
+    --tilt: -0.8deg;
+    background: var(--orange);
+    clip-path: var(--torn-b);
+}
+
+.poster--orange .poster-kicker { color: var(--ink); }
+.poster--orange .poster-cta { color: var(--orange); }
+
 .tape {
     position: absolute;
     top: -12px;
@@ -349,6 +359,7 @@ code {
 
 .tape--left { left: 26px; transform: rotate(-9deg); }
 .tape--mid { left: calc(50% - 48px); width: 96px; transform: rotate(3deg); }
+.tape--right { right: 120px; transform: rotate(6deg); }
 
 /* small neon badge stuck to a poster */
 .neon-badge {
@@ -754,6 +765,34 @@ code {
 .note a { color: var(--pink-deep); }
 .note a:hover { color: var(--ink); }
 
+/* slash gallery: each now-page note becomes a link card */
+.slash-card {
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+a.slash-card:hover,
+a.slash-card:focus-visible {
+    color: #1d1a17;
+    transform: rotate(0deg) translateY(-3px);
+}
+
+/* the paper is ::before, so the card itself can carry the focus ring */
+a.slash-card:focus-visible {
+    outline: 3px dashed var(--yellow);
+    outline-offset: 6px;
+}
+
+.slash-card h2 { font-size: 2.1rem; }
+
+.slash-cta {
+    margin-top: 0.25rem;
+    font-family: var(--font-marker);
+    color: var(--pink-deep);
+}
+
+.slash-card--soon .slash-cta { color: #5a5248; }
+
 /* links page: blogroll, buttons */
 .sheet .blogroll {
     gap: 0.85rem;
@@ -870,6 +909,11 @@ code {
         height: 100%;
     }
 
+    /* door no. 3 runs the full width under the first two */
+    .doors .poster--wide {
+        grid-column: 1 / -1;
+    }
+
     .poster-card {
         padding: 2.5rem 2.25rem 2.9rem;
     }
@@ -974,6 +1018,7 @@ html.party .neon-sign {
     }
 
     .poster-card,
+    .slash-card,
     .sticker,
     .back-link,
     .hyper-strip,
