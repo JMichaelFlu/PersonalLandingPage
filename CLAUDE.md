@@ -11,7 +11,7 @@ Jacob Fluharty's personal site: a small front door to the digital garden and the
 
 ## Site Structure
 
-1. **index.html** (`/`): "Fluharty Alley" neon sign, two poster doors (Garden, Now), Hypercolor strip, "reach me" stickers, "find me elsewhere" list, IndieWeb Webring strip, xerox footer. Carries the h-card and JSON-LD Person data.
+1. **index.html** (`/`): "Fluharty Alley" neon sign, three poster doors (Garden, Now, and Slash Gallery running full width under them on desktop), Hypercolor strip, "reach me" stickers, "find me elsewhere" list, IndieWeb Webring strip, xerox footer. Carries the h-card and JSON-LD Person data.
    - The `<body class="h-card">` is the representative h-card (its `u-url u-uid` is the homepage). The IndieWeb Webring builds Jacob's profile from it: `p-name` (footer), `p-note` (the tagline), `u-photo` (a `<data>` pointing at AvatarProfilePhoto.png, Jacob's avatar portrait from December 2026; the JSON-LD `image` uses the same file). To change the photo, replace AvatarProfilePhoto.png with another square image under the same name, resized to 400x400 and kept small (it is a 256-color PNG, about 47 KB; the original upload was 1024x1024 and 1.5 MB). Changing any of these means re-signing in at the ring so it re-reads the profile.
 2. **now.html** (`/now`): Life, Reading, Listening, Working On. Update the `page-stamp` date when editing, and keep the `<time datetime="YYYY-MM-DD">` attribute matching the visible date: search engines (and the planned feed) read the attribute, not the text.
 3. **colophon.html** (`/colophon`): stack, hosting, AI help, look, palette, type + licenses, privacy, accessibility, page weight, IndieWeb bits, changelog. Update its changelog and `page-stamp` date with every version below, and re-check facts there whenever hosting, fonts, analytics, or page weight change.
@@ -19,7 +19,8 @@ Jacob Fluharty's personal site: a small front door to the digital garden and the
 5. **links.html** (`/links`): blogroll ("Gardens I Wander Through", "Required Reading for Garden Nerds"), the 88x31 button with a copy-paste snippet, and the webrings section. Each entry is `<li><a>Name</a> [feed tag]<br>one-liner</li>`. The one-liners started as Claude drafts in November 2026; Jacob rewrote them and trimmed the list in early December 2026. Keep `blogroll.opml` in step with the list: every entry that has a feed belongs in it.
 6. **blogroll.opml**: the blogroll's feeds for import into a feed reader, plus the now feed. Linked from /links and advertised with `<link rel="blogroll">`.
 7. **buttons/fluharty-alley-88x31.png**: our 88x31 button ("Fluharty" pink neon script, "ALLEY" lime neon). Rendered once from HTML with the site fonts; redraw it by hand-editing a copy if the look changes.
-8. **404.html**: served by the host for any missing URL. `noindex`, not in the sitemap. Must exist: without it, Cloudflare Pages serves the homepage for every missing URL.
+8. **slashes.html** (`/slashes`, "Slash Gallery"): one torn-paper card per slash page, reusing the now page's `.note` styles (`a.note.slash-card`). The homepage's third door leads here, and it is the one place every slash page is listed. A new page gets a card here and goes in sitemap.xml. A planned page gets a `div.slash-card--soon` card (not a link) until it exists. `/slashes` is the IndieWeb name for a page that lists slash pages (slashpages.net).
+9. **404.html**: served by the host for any missing URL. `noindex`, not in the sitemap. Must exist: without it, Cloudflare Pages serves the homepage for every missing URL.
 
 Clean URLs come from the host (see Hosting). Always link internally as `/now`, never `/now.html` or `https://fluharty.link/now`.
 
@@ -102,8 +103,7 @@ Mobile first: one narrow column. Breakpoints at the end of style.css:
 ```
 /
 ├── public/                  # the published site, nothing else
-│   ├── index.html, now.html, links.html, colophon.html, privacy.html, 404.html
-│   ├── ai                   # Jacob's /ai draft; rename to ai.html (see Roadmap)
+│   ├── index.html, now.html, links.html, colophon.html, privacy.html, ai.html, slashes.html, 404.html
 │   ├── blogroll.opml        # blogroll feeds for feed readers
 │   ├── buttons/             # 88x31 button(s)
 │   ├── css/style.css        # all styles
@@ -154,9 +154,11 @@ Status: **next** (agreed, not started), **later** (agreed, waiting on something)
 - **later: Garden feed sticker** (in Someday Maybe). The garden is the Obsidian Digital Garden plugin: the plugin pushes notes marked for publish to the garden's git repo, and a Cloudflare build generates the site. Jacob also edits some things directly on GitHub. The current template already makes an Atom feed at garden.fluharty.link/feed.xml (checked 2026-12-11), so nothing needs building; keep a feed at the same URL if the garden moves to Quartz. Open: putting the RSS sticker (`sticker--orange`) back in "reach me", pointing at that feed (Jacob's call).
 - **later: Garden move to Quartz**, styled with this design system (in Someday Maybe; design work waits for the design freeze to end after New Year 2027).
 - **ideas** (all in Someday Maybe): submit /now to nownownow.com; a now page archive (e.g. `/now/2026-11-12`); a photo feed; our own webring (not before a year of being in others); custom SVG neon lettering for the wordmark; an alley homepage (the alley illustration with real links on its doors; after the design freeze, assessed December 2026: phones need stacked crops because the Garden and Now doors sit at opposite edges, and the image needs its hand rework and /ai alt note first).
+- **idea: consistent subpage footers** (noted December 2026, Jacob's call). Today: homepage footer links Colophon, Links, Privacy; 404 links Privacy and Colophon; every other subpage links only Privacy (privacy.html links to itself); colophon.html's footer is missing the ©; back-link text varies in case ("Back to the Alley" vs "back to the alley" vs "Head back to the alley"). One option: every footer gets the same "Slash Gallery · Privacy" pair.
 - **done: IndieWeb Webring** (November 2026): Jacob signed in with GitHub as the authenticator; strip on the homepage. Other rings and other people's 88x31 buttons can follow.
 
 ## Version History
+- **v4.11** (December 2026): Slash Gallery: a third poster door on the homepage leads to /slashes, one card per slash page (/ai is linked from the site for the first time)
 - **v4.10** (December 2026): AvatarProfilePhoto.png shrunk from 1024x1024 / 1.5 MB to 400x400 / 47 KB; Cloudflare Hotlink Protection turned off so other sites (the webring, people using the 88x31 button) can show our images
 - **v4.9** (November 2026): profile photo (illustrated portrait) for the h-card and JSON-LD; fixed a trailing comma that made the JSON-LD invalid
 - **v4.8** (November 2026): joined the IndieWeb Webring (homepage strip); h-card gains p-note and u-photo for the ring profile

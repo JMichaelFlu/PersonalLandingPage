@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slash Gallery</title>
+    <!-- PLACEHOLDER copy (Claude draft): Jacob rewrites the description, the OG description and the card blurbs -->
+    <meta name="description"
+        content="Every slash page in Fluharty Alley in one place: /now, /ai, /links, /colophon, /privacy, and whatever gets pasted up next.">
+    <link rel="canonical" href="https://fluharty.link/slashes">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Slash Gallery: Jacob Fluharty">
+    <meta property="og:description" content="Every slash page in Fluharty Alley in one place.">
+    <meta property="og:url" content="https://fluharty.link/slashes">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://fluharty.link/social-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Jacob Fluharty standing in the alley to guide visitors">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="theme-color" content="#1f1d1b">
+    <link rel="preload" href="/fonts/tilt-neon.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <div class="wall page page--wide">
+        <header class="page-header">
+            <a class="back-link" href="/">← Back to the Alley</a>
+            <div class="neon-sign neon-sign--pink">
+                <h1><span class="neon-script">Slash</span> <span class="neon-block neon-block--long">Gall<span class="flicker">e</span>ry</span></h1>
+            </div>
+        </header>
+
+        <main id="main-content">
+            <!-- One card per slash page. To add a page: copy a card, change href, name and blurb.
+                 Cards are plain links, so the whole torn note is clickable. Tape colors cycle on their own. -->
+            <nav class="notes slash-cards" aria-label="Slash pages">
+                <a class="note slash-card" href="/now">
+                    <h2>/now</h2>
+                    <p>What I'm doing, reading, and obsessing over right now. Updated whenever life changes gears.</p>
+                    <span class="slash-cta">Take a peek →</span>
+                </a>
+
+                <a class="note slash-card" href="/ai">
+                    <h2>/ai</h2>
+                    <p>My views on AI, its use, and a transparent look at how involved AI tools were in making what you see here.</p>
+                    <span class="slash-cta">Read the policy →</span>
+                </a>
+
+                <a class="note slash-card" href="/links">
+                    <h2>/links</h2>
+                    <p>Digital gardens and personal sites I want to share, plus an 88x31 button and the webrings I belong to.</p>
+                    <span class="slash-cta">Go wandering →</span>
+                </a>
+
+                <a class="note slash-card" href="/colophon">
+                    <h2>/colophon</h2>
+                    <p>How this alley is built: hand-written HTML, CSS, and vanilla JavaScript. No frameworks, no build step.</p>
+                    <span class="slash-cta">Peek behind the wall →</span>
+                </a>
+
+                <a class="note slash-card" href="/privacy">
+                    <h2>/privacy</h2>
+                    <p>What the alley and the garden collect, why, and how to reach me about it. Short version: barely anything.</p>
+                    <span class="slash-cta">Read the fine print →</span>
+                </a>
+
+                <!-- Planned pages go in a <div> (not a link) until they exist. Swap it for an <a> card on launch day. -->
+                <div class="note slash-card slash-card--soon">
+                    <h2>/???</h2>
+                    <p>More slash pages are waiting for their turn on the wall. Check back.</p>
+                    <span class="slash-cta">Coming soon</span>
+                </div>
+            </nav>
+        </main>
+
+        <footer class="page-footer">© <span id="year">2026</span> Jacob Fluharty · <a href="/privacy">Privacy
+                Policy</a></footer>
+    </div>
+
+    <script src="/js/main.js"></script>
+</body>
+
+</html>
