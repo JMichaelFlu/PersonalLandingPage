@@ -1,6 +1,6 @@
 /* ==========================================================================
    FLUHARTY.LINK — Alley Neon
-   Wheatpaste on concrete, hanging neon bar signs, a Hypercolor strip.
+   Wheatpaste on concrete, hanging neon bar signs, and torn paper edges.
    ========================================================================== */
 
 /* ---------- fonts (self-hosted, licenses in /fonts/licenses) ---------- */
@@ -35,13 +35,13 @@
     --tape: rgba(240, 232, 200, 0.55);
 
     /* spray cans + neon */
-    --poster-lime: #c6ff00;
-    --pink: #ff2e88;
+    --poster-lime: #b4e406;
+    --pink: #f784b6;
     --pink-deep: #a8004a;
     --neon-pink: #ff3fa4;
     --cyan: #00e5ff;
     --neon-lime: #a8ff3e;
-    --blue: #5ad1ff;
+    --blue: #06668c;
     --orange: #ff9f1c;
     --yellow: #ffe94e;
 
