@@ -5,8 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Slash Gallery</title>
-    <!-- PLACEHOLDER copy (Claude draft): Jacob rewrites the description, the OG description and the card blurbs -->
-    <meta name="description"
+    <meta name="Gallery displaying all the sites we used to hide behind the forward slash"
         content="Every slash page in Fluharty Alley in one place: /now, /ai, /links, /colophon, /privacy, and whatever gets pasted up next.">
     <link rel="canonical" href="https://fluharty.link/slashes">
 
@@ -29,13 +28,14 @@
 </head>
 
 <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content">Jump to content</a>
 
     <div class="wall page page--wide">
         <header class="page-header">
             <a class="back-link" href="/">← Back to the Alley</a>
             <div class="neon-sign neon-sign--pink">
-                <h1><span class="neon-script">Slash</span> <span class="neon-block neon-block--long">Gall<span class="flicker">e</span>ry</span></h1>
+                <h1><span class="neon-script">Slash</span> <span class="neon-block neon-block--long">Gall<span
+                            class="flicker">e</span>ry</span></h1>
             </div>
         </header>
 
@@ -45,35 +45,53 @@
             <nav class="notes slash-cards" aria-label="Slash pages">
                 <a class="note slash-card" href="/now">
                     <h2>/now</h2>
-                    <p>What I'm doing, reading, and obsessing over right now. Updated whenever life changes gears.</p>
-                    <span class="slash-cta">Take a peek →</span>
+                    <p>The "previously, on..." of my life, reported here in a semi timely fashion. Follow the feed to
+                        stay updated.</p>
+                    <span class="slash-cta">Read my logs →</span>
                 </a>
 
                 <a class="note slash-card" href="/ai">
                     <h2>/ai</h2>
-                    <p>My views on AI, its use, and a transparent look at how involved AI tools were in making what you see here.</p>
-                    <span class="slash-cta">Read the policy →</span>
+                    <p>Rundown of how AI tools are used in my projects and a link to more expanded thoughts on the
+                        topic.</p>
+                    <span class="slash-cta">Flip through the policy→</span>
                 </a>
 
                 <a class="note slash-card" href="/links">
                     <h2>/links</h2>
-                    <p>Digital gardens and personal sites I want to share, plus an 88x31 button and the webrings I belong to.</p>
-                    <span class="slash-cta">Go wandering →</span>
+                    <p>This page explains my adult obsessions with stickers and buttons. Here are some of my favorite
+                        sites to spend time on. Plus, Webrings! .</p>
+                    <span class="slash-cta">Find your next favorite site →</span>
                 </a>
 
                 <a class="note slash-card" href="/colophon">
                     <h2>/colophon</h2>
-                    <p>How this alley is built: hand-written HTML, CSS, and vanilla JavaScript. No frameworks, no build step.</p>
-                    <span class="slash-cta">Peek behind the wall →</span>
+                    <p>How this place was put together. See the structure, the programs, and the design choices behind
+                        it all. Borrow whatever you like. </p>
+                    <span class="slash-cta">Peek under the hood →</span>
                 </a>
 
                 <a class="note slash-card" href="/privacy">
                     <h2>/privacy</h2>
-                    <p>What the alley and the garden collect, why, and how to reach me about it. Short version: barely anything.</p>
-                    <span class="slash-cta">Read the fine print →</span>
+                    <p>What info do we take from you at the alley and why do we do it? Nutshell: pretty much nothing.
+                    </p>
+                    <span class="slash-cta">Squint at the tiny text →</span>
                 </a>
 
                 <!-- Planned pages go in a <div> (not a link) until they exist. Swap it for an <a> card on launch day. -->
+
+                <div class="note slash-card slash-card--soon">
+                    <h2>/podroll</h2>
+                    <p>The blogroll for all your soft spoken conversations over the radio</p>
+                    <span class="slash-cta">Coming soon</span>
+                </div>
+
+                <div class="note slash-card slash-card--soon">
+                    <h2>/hello</h2>
+                    <p>How can you contact me, which do I prefer, and a little bit of human connection.</p>
+                    <span class="slash-cta">Coming soon</span>
+                </div>
+
                 <div class="note slash-card slash-card--soon">
                     <h2>/???</h2>
                     <p>More slash pages are waiting for their turn on the wall. Check back.</p>
@@ -82,8 +100,13 @@
             </nav>
         </main>
 
-        <footer class="page-footer">© <span id="year">2026</span> Jacob Fluharty · <a href="/privacy">Privacy
-                Policy</a></footer>
+        <footer class="xerox">
+            <p class="hit-counter" hidden><span class="counter-digits" id="hit-counter" role="img"></span> visits</p>
+            <p>© <span id="year">2026</span> <span class="p-name">Jacob Fluharty</span><data class="u-url u-uid"
+                    value="https://fluharty.link/"></data><data class="u-photo"
+                    value="https://fluharty.link/AvatarProfilePhoto.png"></data> · <a href="/slashes">Slash Gallery</a>
+                · <a href="/privacy">Privacy</a></p>
+        </footer>
     </div>
 
     <script src="/js/main.js"></script>
