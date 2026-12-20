@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <opml version="2.0">
   <head>
-    <title>Cubby's Gardens Feed</title>
+    <title>(RSS)Feed the Bear</title>
     <ownerName>Jacob Fluharty</ownerName>
     <docs>https://opml.org/spec2.opml</docs>
   </head>
@@ -14,6 +14,9 @@
       <outline type="rss" text="Derek Sivers" title="Derek Sivers" xmlUrl="https://sive.rs/feed.xml" htmlUrl="https://sive.rs/"/>
     </outline>
     
+   <outline text="Feeds From Yours Truly" title="Feeds From Yours Truly">
     <outline type="rss" text="Cubby's Now Page" title="Cubby's Now Page" xmlUrl="https://fluharty.link/now.xml" htmlUrl="https://fluharty.link/now"/>
+    <outline type="rss" text="Notes From the Garden" title="Notes From the Garden" xmlUrl="https://fluharty.link/feed.xml" htmlUrl="https://fluharty.link/feed"/>
+
   </body>
 </opml>
