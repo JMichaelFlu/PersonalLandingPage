@@ -765,6 +765,15 @@ code {
 .note a { color: var(--pink-deep); }
 .note a:hover { color: var(--ink); }
 
+/* colored paper, like the homepage posters: add one of these next to "note".
+   Links go ink on color, since pink-deep fights the brighter papers. */
+.note--lime { --note-bg: var(--poster-lime); }
+.note--orange { --note-bg: var(--orange); }
+.note--pink { --note-bg: var(--pink); }
+.note--lime a, .note--orange a, .note--pink a { color: var(--ink); }
+/* plain masking tape, so a lime tape never vanishes on a lime note */
+.note--lime::after, .note--orange::after, .note--pink::after { background: var(--tape); }
+
 /* slash gallery: each now-page note becomes a link card */
 .slash-card {
     text-decoration: none;
