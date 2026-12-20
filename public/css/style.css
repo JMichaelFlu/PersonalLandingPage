@@ -815,6 +815,221 @@ a.slash-card:focus-visible {
 .sheet .feed-link { color: var(--ink); }
 .sheet .feed-link:hover { color: var(--ink); background: var(--poster-lime); }
 
+/* links page: the blogroll as a mixtape. A cassette (about the 100:64 shape
+   of a real one) sits over a two-sided track list. Not .tape: that name is
+   the masking tape on posters and sheets. */
+.mixtape {
+    margin: 2.6rem 0;
+    padding: 1.6rem 0 0.4rem;
+    color: var(--paper);
+    background: var(--concrete-hi);
+    border: 2px solid var(--shadow);
+    border-radius: 10px;
+    box-shadow: 0 10px 0 var(--shadow);
+}
+
+.cassette {
+    position: relative;
+    width: min(88%, 420px);
+    aspect-ratio: 100 / 64;
+    margin: 0 auto 1.6rem;
+    padding: 6% 6% 0;
+    background: #34302d;
+    border: 2px solid var(--shadow);
+    border-radius: 14px;
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.08), 0 8px 0 var(--shadow);
+    transform: rotate(-2deg);
+}
+
+.screw {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #777 20%, #3a3633 60%);
+    box-shadow: inset 0 0 0 1px #111;
+}
+
+.screw::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 2px;
+    right: 2px;
+    height: 2px;
+    background: #222;
+    transform: rotate(35deg);
+}
+
+.screw--tl { top: 7px; left: 7px; }
+.screw--tr { top: 7px; right: 7px; }
+.screw--bl { bottom: 7px; left: 7px; }
+.screw--br { bottom: 7px; right: 7px; }
+
+/* the paper label: ruled lines up top, colored stripes below */
+.cassette-label {
+    position: relative;
+    height: 68%;
+    padding: 3% 8% 0;
+    text-align: center;
+    color: var(--ink);
+    background: var(--paper) repeating-linear-gradient(transparent 0 15px, var(--paper-rule) 15px 16px) top / 100% 40% no-repeat;
+    border-radius: 6px 6px 3px 3px;
+}
+
+.cassette-label h2 {
+    margin: 0;
+    font-family: var(--font-marker);
+    font-size: clamp(0.9rem, 3.6vw, 1.25rem);
+    font-weight: 400;
+    line-height: 1.15;
+    transform: rotate(-1.5deg);
+}
+
+.cassette-label p {
+    margin: 0;
+    font-family: var(--font-marker);
+    font-size: clamp(0.6rem, 2.3vw, 0.8rem);
+    color: var(--pink-deep);
+}
+
+.cassette-stripes {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 46%;
+    background: linear-gradient(var(--neon-pink) 0 33%, var(--orange) 33% 66%, var(--poster-lime) 66%);
+    border-radius: 0 0 3px 3px;
+}
+
+.cassette-window {
+    position: absolute;
+    z-index: 1;
+    left: 20%;
+    right: 20%;
+    bottom: 10%;
+    height: 34%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    background: var(--ink);
+    border: 2px solid var(--shadow);
+    border-radius: 999px;
+}
+
+.cassette-tape {
+    flex: 1;
+    height: 55%;
+    margin: 0 4%;
+    background: linear-gradient(90deg, #4a2f22 0 45%, transparent 45% 55%, #4a2f22 55%);
+    border-radius: 4px;
+}
+
+.reel {
+    position: relative;
+    width: 22%;
+    aspect-ratio: 1;
+    background: conic-gradient(var(--paper) 0 10%, transparent 10% 33%, var(--paper) 33% 43%, transparent 43% 66%, var(--paper) 66% 76%, transparent 76%);
+    border: 3px solid var(--paper);
+    border-radius: 50%;
+}
+
+.reel::after {
+    content: '';
+    position: absolute;
+    inset: 32%;
+    border-radius: 50%;
+    background: var(--ink);
+}
+
+.cassette-side {
+    position: absolute;
+    z-index: 2;
+    top: 42%;
+    left: 3%;
+    font-family: var(--font-grunge);
+    font-size: clamp(1.1rem, 5vw, 1.8rem);
+}
+
+/* the notched strip along the bottom edge, with its holes */
+.cassette-foot {
+    position: absolute;
+    left: 18%;
+    right: 18%;
+    bottom: 0;
+    height: 20%;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    background: #2a2725;
+    border: 2px solid var(--shadow);
+    border-bottom: 0;
+    clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
+}
+
+.cassette-foot span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--shadow);
+}
+
+.cassette-foot .big { width: 12px; height: 12px; }
+
+/* reels spin while you hover the mixtape (motion off: see the reduced-motion block) */
+.mixtape:hover .reel { animation: reel-spin 2.4s linear infinite; }
+
+@keyframes reel-spin { to { transform: rotate(360deg); } }
+
+.side { padding: 1rem 1.2rem; }
+
+.side h3 {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-neon);
+    font-size: 1.2rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    text-shadow: 0 0 8px var(--cyan);
+}
+
+.side + .side h3 { color: var(--neon-pink); text-shadow: 0 0 8px var(--neon-pink); }
+
+.side ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.side li {
+    display: flex;
+    gap: 0.7rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px dashed var(--wire);
+}
+
+.track-no {
+    min-width: 1.6rem;
+    font-family: var(--font-neon);
+    color: var(--orange);
+}
+
+.track-name {
+    font-weight: 600;
+    color: var(--paper);
+}
+
+.track-name:hover { color: var(--poster-lime); }
+
+.track-note {
+    margin: 0.2rem 0 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--muted);
+}
+
 .buttons img {
     display: block;
     image-rendering: pixelated;
@@ -869,6 +1084,14 @@ a.slash-card:focus-visible {
     .sheet {
         padding: 2.4rem 2.6rem 2.6rem;
     }
+
+    /* mixtape: side A and side B next to each other */
+    .tracklist {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .side + .side { border-left: 2px dashed var(--wire); }
 }
 
 @media (min-width: 960px) {
@@ -1013,7 +1236,8 @@ html.party .neon-sign {
 
     .flicker,
     html.party,
-    html.party .neon-sign {
+    html.party .neon-sign,
+    .mixtape:hover .reel {
         animation: none;
     }
 
