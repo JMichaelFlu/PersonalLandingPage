@@ -11,7 +11,7 @@
       <outline type="rss" text="Yenly Ma" title="Yenly Ma" xmlUrl="https://yenly.wtf/feed.xml" htmlUrl="https://yenly.wtf/"/>
       <outline type="rss" text="Sébastien Dubois" title="Sébastien Dubois" xmlUrl="https://www.dsebastien.net/rss/" htmlUrl="https://www.dsebastien.net/"/>
       <outline type="rss" text="Joshua Rodrigues" title="Joshua Rodrigues" xmlUrl="https://joshuarodrigues.dev/rss.xml" htmlUrl="https://joshuarodrigues.dev/"/>
-      <outline type="rss" text="Derek Sivers" title="Derek Sivers" xmlUrl="https://sive.rs/feed.xml/" htmlUrl="https://https://sive.rs/"/>
+      <outline type="rss" text="Derek Sivers" title="Derek Sivers" xmlUrl="https://sive.rs/feed.xml" htmlUrl="https://sive.rs/"/>
     </outline>
     
     <outline type="rss" text="Cubby's Now Page" title="Cubby's Now Page" xmlUrl="https://fluharty.link/now.xml" htmlUrl="https://fluharty.link/now"/>
