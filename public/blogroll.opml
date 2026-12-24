@@ -13,10 +13,10 @@
       <outline type="rss" text="Joshua Rodrigues" title="Joshua Rodrigues" xmlUrl="https://joshuarodrigues.dev/rss.xml" htmlUrl="https://joshuarodrigues.dev/"/>
       <outline type="rss" text="Derek Sivers" title="Derek Sivers" xmlUrl="https://sive.rs/feed.xml" htmlUrl="https://sive.rs/"/>
     </outline>
-    
-   <outline text="Feeds From Yours Truly" title="Feeds From Yours Truly">
-    <outline type="rss" text="Cubby's Now Page" title="Cubby's Now Page" xmlUrl="https://fluharty.link/now.xml" htmlUrl="https://fluharty.link/now"/>
-    <outline type="rss" text="Notes From the Garden" title="Notes From the Garden" xmlUrl="https://fluharty.link/feed.xml" htmlUrl="https://fluharty.link/feed"/>
 
+    <outline text="Feeds From Yours Truly" title="Feeds From Yours Truly">
+      <outline type="rss" text="Cubby's Now Page" title="Cubby's Now Page" xmlUrl="https://fluharty.link/now.xml" htmlUrl="https://fluharty.link/now"/>
+      <outline type="rss" text="Notes From the Garden" title="Notes From the Garden" xmlUrl="https://garden.fluharty.link/feed.xml" htmlUrl="https://garden.fluharty.link/"/>
+    </outline>
   </body>
 </opml>
