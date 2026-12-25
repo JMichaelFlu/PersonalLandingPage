@@ -14,7 +14,8 @@ Jacob Fluharty's personal site: a small front door to the digital garden and the
 1. **index.html** (`/`): "Fluharty Alley" neon sign, three poster doors (Garden, Now, and Slash Gallery running full width under them on desktop), Hypercolor strip, "reach me" stickers, "find me elsewhere" list, IndieWeb Webring strip, xerox footer. Carries the h-card and JSON-LD Person data.
    - The `<body class="h-card">` is the representative h-card (its `u-url u-uid` is the homepage). The IndieWeb Webring builds Jacob's profile from it: `p-name` (footer), `p-note` (the tagline), `u-photo` (a `<data>` pointing at AvatarProfilePhoto.png, Jacob's avatar portrait from December 2026; the JSON-LD `image` uses the same file). To change the photo, replace AvatarProfilePhoto.png with another square image under the same name, resized to 400x400 and kept small (it is a 256-color PNG, about 47 KB; the original upload was 1024x1024 and 1.5 MB). Changing any of these means re-signing in at the ring so it re-reads the profile.
 2. **now.html** (`/now`): Life, Reading, Listening, Working On. Update the `page-stamp` date when editing, and keep the `<time datetime="YYYY-MM-DD">` attribute matching the visible date: search engines (and the planned feed) read the attribute, not the text.
-3. **colophon.html** (`/colophon`): stack, hosting, AI help, look, palette, type + licenses, privacy, accessibility, page weight, IndieWeb bits, changelog. Update its changelog and `page-stamp` date with every version below, and re-check facts there whenever hosting, fonts, analytics, or page weight change.
+3. **colophon.html** (`/colophon`): stack, hosting, AI help, look, palette, type + licenses, privacy, accessibility, page weight, IndieWeb bits, and a one-line pointer to /changelog. Re-check facts there whenever hosting, fonts, analytics, or page weight change.
+3a. **changelog.html** (`/changelog`, December 2026): the public changelog, moved off the colophon. One torn `.note` per month, newest on top, each `section.note.changelog-month` with `id="YYYY-MM"` and `<h2><time datetime="YYYY-MM">Month YYYY</time></h2>` over a list (newest change first). Add an entry with every version below and bump its `page-stamp` date. Entries are Jacob's voice; the Version History below stays the technical record.
 4. **privacy.html** (`/privacy`): what the site collects. Update it whenever analytics, fonts, or third-party requests change.
 5. **links.html** (`/links`): an intro note (with the OPML download link), then the blogroll as a **mixtape** (a cassette over a Side A / Side B track list, December 2026), then two notes: the 88x31 button with its copy-paste snippet, and the webrings. The notes are the now page's torn `.note`s, since straight cream sheets looked too crisp beside the dark mixtape. Each track is `<li><span class="track-no">NN</span><div><a class="track-name">Name</a> [feed tag]<p class="track-note">one-liner</p></div></li>`; when adding or removing one, renumber the `track-no` spans, keep the two sides about even, and fix Side B's `<ol start>`. The one-liners started as Claude drafts in November 2026; Jacob rewrote them and trimmed the list in December 2026. Keep `blogroll.opml` in step with the list: every entry that has a feed belongs in it.
 6. **blogroll.opml**: the blogroll's feeds for import into a feed reader, plus the now feed. Linked from /links and advertised with `<link rel="blogroll">`.
@@ -104,7 +105,7 @@ Mobile first: one narrow column. Breakpoints at the end of style.css:
 ```
 /
 ├── public/                  # the published site, nothing else
-│   ├── index.html, now.html, links.html, colophon.html, privacy.html, ai.html, slashes.html, 404.html
+│   ├── index.html, now.html, links.html, colophon.html, changelog.html, privacy.html, ai.html, slashes.html, 404.html
 │   ├── blogroll.opml        # blogroll feeds for feed readers
 │   ├── buttons/             # 88x31 button(s)
 │   ├── css/style.css        # all styles
@@ -159,6 +160,7 @@ Status: **next** (agreed, not started), **later** (agreed, waiting on something)
 - **done: IndieWeb Webring** (November 2026): Jacob signed in with GitHub as the authenticator; strip on the homepage. Other rings and other people's 88x31 buttons can follow.
 
 ## Version History
+- **v4.13** (December 2026): /changelog page; the changelog moves off the colophon (one torn note per month)
 - **v4.12** (December 2026): /links blogroll becomes a mixtape (cassette + Side A / Side B track list); OPML link downloads the file, with a how-to line
 - **v4.11** (December 2026): Slash Gallery: a third poster door on the homepage leads to /slashes, one card per slash page (/ai is linked from the site for the first time)
 - **v4.10** (December 2026): AvatarProfilePhoto.png shrunk from 1024x1024 / 1.5 MB to 400x400 / 47 KB; Cloudflare Hotlink Protection turned off so other sites (the webring, people using the 88x31 button) can show our images
