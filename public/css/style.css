@@ -762,6 +762,18 @@ code {
     padding-left: 1.25rem;
 }
 
+/* /then: one note per past /now update; its old section headings become h3s.
+   Long notes get extra bottom room so the torn edge never bites the last line. */
+.then-entry { padding-bottom: 3.25rem; }
+
+.then-entry h3 {
+    margin-top: 0.75rem;
+    font-family: var(--font-marker);
+    font-weight: 400;
+    font-size: 1.2rem;
+    color: var(--ink);
+}
+
 .note a { color: var(--pink-deep); }
 .note a:hover { color: var(--ink); }
 
