@@ -21,6 +21,7 @@ Jacob Fluharty's personal site: a small front door to the digital garden and the
 6. **blogroll.opml**: the blogroll's feeds for import into a feed reader, plus the now feed. Linked from /links and advertised with `<link rel="blogroll">`.
 7. **buttons/fluharty-alley-88x31.png**: our 88x31 button ("Fluharty" pink neon script, "ALLEY" lime neon). Rendered once from HTML with the site fonts; redraw it by hand-editing a copy if the look changes.
 8. **slashes.html** (`/slashes`, "Slash Gallery"): one torn-paper card per slash page, reusing the now page's `.note` styles (`a.note.slash-card`). The homepage's third door leads here, and it is the one place every slash page is listed. A new page gets a card here and goes in sitemap.xml. A planned page gets a `div.slash-card--soon` card (not a link) until it exists. `/slashes` is the IndieWeb name for a page that lists slash pages (slashpages.net).
+8a. **then.html** (`/then`, January 2027): the archive of past /now updates. One torn `.note` per update, newest on top: `article.note.then-entry` with `id="YYYY-MM-DD"` and `<h2><time datetime="YYYY-MM-DD">Month D, YYYY</time></h2>`, then each old /now section as an `<h3>` over its list, words kept exactly as posted. The first entry is the 2026-11-12 update, recovered from git on 2026-12-31 (the words were rewritten on Dec 2 and Dec 13 without bumping the stamp; Jacob chose to archive only the November original). Archive the old update before editing /now.
 9. **404.html**: served by the host for any missing URL. `noindex`, not in the sitemap. Must exist: without it, Cloudflare Pages serves the homepage for every missing URL.
 
 Clean URLs come from the host (see Hosting). Always link internally as `/now`, never `/now.html` or `https://fluharty.link/now`.
@@ -75,7 +76,7 @@ Mobile first: one narrow column. Breakpoints at the end of style.css:
 
 ## Now Feed (functions/now.xml.js)
 - `GET /now.xml` is an Atom feed built on request from now.html (fetched with `env.ASSETS.fetch('/now')`), so Jacob only ever edits the page. One entry, titled "News From the Road: <Month D, YYYY>", content = the inner HTML of `article.notes` with root-relative links made absolute.
-- The entry id (`tag:fluharty.link,YYYY-MM-DD:now`) and dates come from the page-stamp `<time datetime>`. Bumping that date = a new post in readers (they keep the history); editing without bumping it pings nobody. Brand-new subscribers only see the current update; /then (on the Roadmap) will archive past ones.
+- The entry id (`tag:fluharty.link,YYYY-MM-DD:now`) and dates come from the page-stamp `<time datetime>`. Bumping that date = a new post in readers (they keep the history); editing without bumping it pings nobody. Brand-new subscribers only see the current update; /then archives past ones.
 - The function reads the page with two regexes: `class="page-stamp"` ... `<time datetime="YYYY-MM-DD"` and `<article class="notes">`. Keep that markup, or update the function with it. If either is missing it returns 503 (the reason is in the Pages Functions logs).
 - Discovery: `<link rel="alternate" type="application/atom+xml">` in the head of index.html and now.html, plus a visible link in the now page footnote. The garden gets its own separate feed later; people may want one and not the other.
 - Not testable with scripts/serve.py (no Functions locally): check it on the branch preview URL.
@@ -105,7 +106,7 @@ Mobile first: one narrow column. Breakpoints at the end of style.css:
 ```
 /
 ├── public/                  # the published site, nothing else
-│   ├── index.html, now.html, links.html, colophon.html, changelog.html, privacy.html, ai.html, slashes.html, 404.html
+│   ├── index.html, now.html, links.html, colophon.html, changelog.html, privacy.html, ai.html, slashes.html, then.html, 404.html
 │   ├── blogroll.opml        # blogroll feeds for feed readers
 │   ├── buttons/             # 88x31 button(s)
 │   ├── css/style.css        # all styles
@@ -157,7 +158,7 @@ Status: **next** (agreed, not started), **later** (agreed, waiting on something)
 - **later: Garden move to Quartz**, styled with this design system (in Someday Maybe; design work waits for the design freeze to end after New Year 2027).
 - **next: /hello contact page** (vault: `05 Projects/Hello Page.md`; chosen 2026-12-24). Goal in Jacob's words: an easy way to reach him and get a reply if they want, that honors their privacy and supports long-term conversation. Email is the main channel. Wireframe (not in the repo): six torn notes, Read me first (lime), email, a contact form (a Pages Function plus Turnstile, not built), ranked chat channels (Telegram, Mastodon, Bluesky, Discord, maybe Signal), feeds, and "where I post, not where I chat" (which also mentions webmentions). Jacob writes the copy, then Claude builds the page and walks him through the form's Function.
 - **next: site-wide webmentions** (vault: `05 Projects/Site Webmentions.md`; Jacob, 2026-12-24). The garden already receives them at `https://webmention.io/fluharty.link/webmention`; fluharty.link does not yet (checked 2026-12-25). Steps Jacob has: confirm the webmention.io account, add `<link rel="webmention" href="https://webmention.io/fluharty.link/webmention">` under the stylesheet link on every page except 404, update /privacy (webmention.io stores the sender's URL, name and photo) and /colophon, add a /changelog entry, then test with indiewebify.me. Receiving only: showing mentions needs webmention.io's script, a third-party request with its own privacy note. Once it is live, the new-page rule below gains the tag.
-- **later: /then, the now page archive** (coming-soon card on /slashes). Launches with the next /now update; the 2026-11-12 version is its first entry. Entry format: `article id="YYYY-MM-DD"`, an h2 with a `<time>`, an h3 per /now section. Replaces the old `/now/2026-11-12` idea.
+- **done: /then, the now page archive** (launched 2027-01-01 with the 2026-11-12 entry; see Site Structure 8a). Next: a GitHub Action that, when /now changes, adds the previous version to /then and opens a PR for Jacob. It should compare the page content, not only the stamp date, since /now has been edited without a new date.
 - **settled: /now layout stays** (2026-12-25). Gemini's now-page-wireframe-and-layout-plan (Drive, 02 Areas/web-development) proposed a single column, a top menu, new headings and a paragraph plus labeled bullets per section; Claude's review said keep the torn notes, the back link and the "What's Shakin'?" headings. Ideas Jacob may use in the next update: keep each update to a few weeks or a month, open with two or three sentences on how life is going, maybe a work section (decide first whether employer, schedule and town belong together on a public page), and maybe an ISO-style visible date. Check /now.xml on the branch preview after any heading change.
 - **later: /guestbook and /podroll** (coming-soon card for /podroll; guestbook is its own slash page, decided 2026-12-24, not part of /hello). No order: Jacob picks slash pages as he feels led. His full wish list is the vault note `08 Areas/Web Dev/Slash Pages For Alley.md`.
 - **idea: photo stream** (December 2026; plan: photo-stream-plan in Drive, 02 Areas/web-development, which suggests parking it in Someday Maybe until /hello and /then ship; Jacob hasn't decided). POSSE: post on fluharty.link first, then share to Mastodon and Bluesky. The page and feed are easy; the hard part is posting from a phone quickly, with resizing and location data stripped.
@@ -166,6 +167,7 @@ Status: **next** (agreed, not started), **later** (agreed, waiting on something)
 - **done: IndieWeb Webring** (November 2026): Jacob signed in with GitHub as the authenticator; strip on the homepage. Other rings and other people's 88x31 buttons can follow.
 
 ## Version History
+- **v4.14** (January 2027): /then, the archive of past now page updates (first entry: 2026-11-12); its /slashes card becomes a link
 - **v4.13** (December 2026): /changelog page; the changelog moves off the colophon (one torn note per month)
 - **v4.12** (December 2026): /links blogroll becomes a mixtape (cassette + Side A / Side B track list); OPML link downloads the file, with a how-to line
 - **v4.11** (December 2026): Slash Gallery: a third poster door on the homepage leads to /slashes, one card per slash page (/ai is linked from the site for the first time)
