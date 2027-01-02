@@ -1,189 +1,211 @@
 /* ==========================================================================
-   FLUHARTY.LINK — Alley Neon
-   Wheatpaste on concrete, hanging neon bar signs, and torn paper edges.
+   FLUHARTY.LINK — "arcade after dark" (2027)
+   The Alley at night: blacklight arcade carpet, a hanging neon sign,
+   see-through Atomic Purple plastic panels, windbreaker color blocks,
+   and a brick alley with four doors on the homepage.
+
+   Map of this file (search for the ===== headings):
+     1. FONTS               7. HOMEPAGE: the intro box + school photo
+     2. COLORS + TYPE       8. HOMEPAGE: the alley and its four spots
+     3. BASE                9. HOMEPAGE: the lower deck (stickers, counter, badges)
+     4. NEON SIGNS         10. SUBPAGES: header, panels, footers
+     5. PLASTIC PANELS     11. PAGE EXTRAS: /slashes, /links, /colophon
+     6. LED MARQUEE        12. WIDER SCREENS, REDUCED MOTION, SPLATS
+
+   Rule of the kit: every page uses these pieces. A slash page may add at
+   most ONE "guest" style of its own (like the cassette on /links).
    ========================================================================== */
 
-/* ---------- fonts (self-hosted, licenses in /fonts/licenses) ---------- */
-@font-face { font-family: 'Tilt Neon'; src: url('/fonts/tilt-neon.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Neonderthaw'; src: url('/fonts/neonderthaw.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Rubik Dirt'; src: url('/fonts/rubik-dirt.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Permanent Marker'; src: url('/fonts/permanent-marker.woff2') format('woff2'); font-display: swap; }
-@font-face { font-family: 'Work Sans'; src: url('/fonts/work-sans-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Work Sans'; src: url('/fonts/work-sans-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: 'Work Sans'; src: url('/fonts/work-sans-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
-
-/* lets the Hypercolor heat spot drift back when it cools */
-@property --hx { syntax: '<percentage>'; inherits: false; initial-value: 28%; }
-@property --hy { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
-
-/* ---------- variables ---------- */
-:root {
-    /* the wall */
-    --concrete: #1f1d1b;
-    --concrete-hi: #2b2826;
-    --concrete-lo: #191716;
-    --wire: #5c5762;
-    --shadow: #0b0a0a;
-
-    /* paper */
-    --ink: #141210;
-    --paper: #ece6d6;
-    --sheet: #f1ece0;
-    --paper-dim: #d9d2c0;
-    --paper-rule: #c9c0ab;
-    --muted: #bfb7a3;
-    --tape: rgba(240, 232, 200, 0.55);
-
-    /* spray cans + neon */
-    --poster-lime: #b4e406;
-    --pink: #f784b6;
-    --pink-deep: #a8004a;
-    --neon-pink: #ff3fa4;
-    --cyan: #00e5ff;
-    --neon-lime: #a8ff3e;
-    --blue: #06668c;
-    --orange: #ff9f1c;
-    --yellow: #ffe94e;
-
-    /* hypercolor fabric */
-    --hc-violet: #3b1d8f;
-    --hc-purple: #7a1fa8;
-    --hc-magenta: #b0004f;
-
-    /* type */
-    --font-neon: 'Tilt Neon', system-ui, sans-serif;
-    --font-script: 'Neonderthaw', cursive;
-    --font-grunge: 'Rubik Dirt', system-ui, sans-serif;
-    --font-marker: 'Permanent Marker', cursive;
-    --font-body: 'Work Sans', system-ui, sans-serif;
-
-    /* torn edges */
-    --torn-a: polygon(0 2%, 6% 0, 14% 1.5%, 23% 0, 35% 2%, 48% 0.5%, 60% 2%, 72% 0, 85% 1.5%, 100% 0, 99% 30%, 100% 62%, 98.5% 100%, 88% 97.5%, 76% 100%, 63% 98%, 50% 100%, 37% 97.5%, 24% 100%, 12% 98%, 0 100%, 1% 55%);
-    --torn-b: polygon(0 0, 12% 1.5%, 26% 0, 40% 2%, 55% 0, 70% 1.5%, 86% 0, 100% 2%, 99% 45%, 100% 100%, 85% 98%, 70% 100%, 54% 98.5%, 40% 100%, 25% 98%, 10% 100%, 0 98%, 1.5% 50%);
-    --torn-sticker: polygon(0 8%, 9% 0, 22% 6%, 37% 0, 52% 5%, 68% 0, 83% 6%, 100% 2%, 97% 50%, 100% 94%, 86% 100%, 70% 95%, 54% 100%, 38% 94%, 22% 100%, 8% 95%, 0 100%, 3% 48%);
+/* ===== 1. FONTS (self-hosted, licenses in /fonts/licenses) =====
+   Body text is Georgia/Times, which every computer already has, so it
+   needs no file here. */
+@font-face {
+    font-family: 'Tilt Neon';
+    src: url('/fonts/tilt-neon.woff2') format('woff2');
+    font-display: swap;
 }
 
-/* ---------- reset & base ---------- */
+@font-face {
+    font-family: 'Neonderthaw';
+    src: url('/fonts/neonderthaw.woff2') format('woff2');
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Permanent Marker';
+    src: url('/fonts/permanent-marker.woff2') format('woff2');
+    font-display: swap;
+}
+
+/* ===== 2. COLORS + TYPE =====
+   CHANGE THIS: change a color here and it changes everywhere. */
+:root {
+    /* the night sky and the wires the signs hang from */
+    --night: #0b0818;
+    --wire: #5c5762;
+
+    /* windbreaker colors: accents, stripes, stickers */
+    --wb-pink: #ff2e88;
+    --wb-teal: #00b8c9;
+    --wb-purple: #6a2bd9;
+    --wb-yellow: #ffe94e;
+    --wb-lime: #a8ff3e;
+    --wb-orange: #ff9f1c;
+    --wb-blue: #3a7bff;
+
+    /* neon tubes */
+    --neon-pink: #ff3fa4;
+    --neon-lime: #a8ff3e;
+    --cyan: #00e5ff;
+
+    /* focus rings (keyboard users): always yellow */
+    --focus: #ffe94e;
+
+    /* Atomic Purple see-through plastic */
+    --plastic: rgba(96, 36, 178, 0.62);
+    --plastic-edge: rgba(214, 180, 255, 0.55);
+    --plastic-shadow: rgba(20, 6, 44, 0.9);
+
+    /* text on plastic */
+    --text: #f5efff;
+    --text-dim: #d6c8f0;
+    --link-line: var(--wb-yellow);
+
+    /* paper, only for labels (the cassette on /links, the cartridge stickers) */
+    --ink: #141210;
+    --paper: #ece6d6;
+    --paper-rule: #c9c0ab;
+    --shadow: #0b0a0a;
+
+    /* the windbreaker stripe, used under headings and as dividers */
+    --wb-stripe: linear-gradient(110deg,
+        var(--wb-teal) 0 22%, var(--wb-pink) 22% 44%, var(--wb-purple) 44% 60%,
+        var(--wb-yellow) 60% 72%, var(--wb-blue) 72% 88%, var(--wb-pink) 88%);
+
+    /* type */
+    --font-neon: 'Tilt Neon', system-ui, sans-serif;     /* signs + every heading, in caps */
+    --font-script: 'Neonderthaw', cursive;               /* only the word "Fluharty" */
+    --font-marker: 'Permanent Marker', cursive;          /* contact stickers + graffiti only */
+    --font-body: Georgia, 'Times New Roman', Times, serif;
+    --font-badge: Verdana, Geneva, sans-serif;           /* tiny buttons and badges */
+}
+
+/* ===== 3. BASE ===== */
 *,
 *::before,
 *::after {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
 html {
+    background: var(--night);
     scroll-behavior: smooth;
 }
 
 body {
+    margin: 0;
     min-height: 100vh;
     overflow-x: hidden;
+    color: var(--text);
     font-family: var(--font-body);
-    font-size: 1.0625rem;
+    font-size: 1.125rem;
     line-height: 1.6;
-    color: var(--paper);
-    background-color: var(--concrete);
-    /* neon glow spilling onto the wall, then concrete grit */
-    background-image:
-        radial-gradient(ellipse 85% 420px at 50% 120px, rgba(255, 63, 164, 0.2), transparent 70%),
-        radial-gradient(ellipse 70% 300px at 50% 260px, rgba(168, 255, 62, 0.12), transparent 70%),
-        radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1.5px),
-        radial-gradient(rgba(0, 0, 0, 0.4) 1px, transparent 2px),
-        linear-gradient(180deg, var(--concrete-hi) 0%, var(--concrete-lo) 100%);
-    background-size: 100% 100%, 100% 100%, 7px 7px, 11px 11px, 100% 100%;
-    background-repeat: no-repeat, no-repeat, repeat, repeat, no-repeat;
+    /* blacklight arcade carpet, dimmed so the signs still win.
+       CHANGE THIS: the last number in the middle line (0.42) is how dark the dimmer is. */
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(11, 8, 24, 0.25), rgba(11, 8, 24, 0.7) 70%),
+        linear-gradient(rgba(11, 8, 24, 0.42), rgba(11, 8, 24, 0.42)),
+        url('/img/carpet.svg') 0 0 / 260px 260px;
+    background-color: var(--night);
 }
 
 a {
-    color: var(--poster-lime);
+    color: #fff;
+    text-decoration-color: var(--link-line);
     text-decoration-thickness: 2px;
     text-underline-offset: 3px;
 }
 
 a:hover {
-    color: var(--pink);
+    color: var(--wb-yellow);
 }
 
 :focus-visible {
-    outline: 3px dashed var(--yellow);
+    outline: 3px solid var(--focus);
     outline-offset: 4px;
+    border-radius: 6px;
+}
+
+img {
+    max-width: 100%;
 }
 
 code {
     font-family: ui-monospace, monospace;
     font-size: 0.9em;
     padding: 0.1em 0.4em;
-    background: var(--ink);
-    color: var(--poster-lime);
+    color: var(--wb-lime);
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
 }
 
+/* the "jump to content" link, only visible when you Tab to it */
 .skip-link {
     position: absolute;
     top: -100px;
     left: 1rem;
     z-index: 100;
-    padding: 0.75rem 1rem;
-    background: var(--yellow);
-    color: var(--ink);
-    font-weight: 600;
+    padding: 0.6rem 1rem;
+    font-weight: 700;
+    color: #111;
+    background: var(--focus);
     text-decoration: none;
     transition: top 0.2s;
 }
 
 .skip-link:focus {
-    top: 0;
-    color: var(--ink);
+    top: 1rem;
+    color: #111;
 }
 
-/* ---------- layout ---------- */
+/* the whole page sits in one centered column */
 .wall {
-    display: flex;
-    flex-direction: column;
-    gap: 2.25rem;
-    max-width: 560px;
+    max-width: 1080px;
     margin: 0 auto;
-    padding: 0 1.5rem 2.5rem;
+    padding: 0 1rem 2.5rem;
 }
 
-.wall > main,
-.doors {
-    display: flex;
-    flex-direction: column;
-    gap: 2.25rem;
-}
-
+/* subpages are narrower so lines stay easy to read */
 .page {
-    gap: 1.5rem;
-    padding-inline: 1.125rem;
+    max-width: 760px;
 }
 
-.page > main {
-    gap: 1.5rem;
-}
-
+/* ===== 4. NEON SIGNS =====
+   A hanging sign: the near-white border is the hot tube core, the colored
+   box-shadow is the glow, and ::before / ::after are the two wires.
+   Pink variant (.neon-sign--pink) is for page titles. */
 .hero {
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
-/* ---------- neon sign (hung on two wires) ---------- */
 .neon-sign {
     --tube: var(--cyan);
     --tube-deep: #0096b0;
     --core: #eafdff;
     position: relative;
-    align-self: center;
     margin-top: 4.5rem;
     padding: 1.1rem 1.75rem 1.4rem;
     border: 4px solid var(--core);
     border-radius: 24px;
     text-align: center;
+    background: rgba(5, 4, 12, 0.55);
     box-shadow: 0 0 3px #fff, 0 0 9px var(--tube), 0 0 20px var(--tube), 0 0 38px var(--tube-deep),
         inset 0 0 10px color-mix(in srgb, var(--tube) 60%, transparent);
 }
 
+/* the two wires */
 .neon-sign::before,
 .neon-sign::after {
     content: '';
@@ -197,21 +219,8 @@ code {
 .neon-sign::before { left: 34px; }
 .neon-sign::after { right: 34px; }
 
-.neon-sign--pink {
-    --tube: var(--neon-pink);
-    --tube-deep: #c4006a;
-    --core: #fff2f9;
-    margin-top: 3rem;
-    padding: 0.6rem 1.9rem 0.9rem;
-}
-
-.neon-sign--pink::before,
-.neon-sign--pink::after {
-    top: -44px;
-    height: 40px;
-}
-
 .neon-sign h1 {
+    margin: 0;
     font-weight: 400;
     line-height: 1;
 }
@@ -221,6 +230,7 @@ code {
     display: block;
 }
 
+/* "Fluharty": pink script tube */
 .neon-script {
     font-family: var(--font-script);
     font-size: clamp(3rem, 14vw, 4rem);
@@ -228,6 +238,7 @@ code {
     text-shadow: 0 0 2px #fff, 0 0 6px var(--neon-pink), 0 0 14px var(--neon-pink), 0 0 28px var(--neon-pink), 0 0 46px #d4006e;
 }
 
+/* "ALLEY": lime block tube */
 .neon-block {
     margin-top: 2px;
     font-family: var(--font-neon);
@@ -238,17 +249,36 @@ code {
     text-shadow: 0 0 2px #fff, 0 0 6px var(--neon-lime), 0 0 14px var(--neon-lime), 0 0 28px #7ad400, 0 0 46px #4f9a00;
 }
 
+/* pink page-title sign, with shorter wires than the homepage sign */
+.neon-sign--pink {
+    --tube: var(--neon-pink);
+    --tube-deep: #c4006a;
+    --core: #fff2f9;
+    align-self: center;
+    margin-top: 3rem;
+    padding: 0.6rem 1.9rem 0.9rem;
+}
+
+.neon-sign--pink::before,
+.neon-sign--pink::after {
+    top: -44px;
+    height: 40px;
+}
+
 .neon-sign--pink .neon-block {
-    font-size: clamp(3.3rem, 16vw, 4.5rem);
     letter-spacing: 0.1em;
     color: #fff2f9;
     text-shadow: 0 0 2px #fff, 0 0 6px var(--neon-pink), 0 0 14px var(--neon-pink), 0 0 28px var(--neon-pink), 0 0 46px #d4006e;
 }
 
-/* long page titles (COLOPHON, PRIVACY) need a smaller tube to fit a phone */
-.neon-sign--pink .neon-block--long {
+/* long page titles (COLOPHON, PRIVACY...) need a smaller tube to fit a phone */
+.neon-block--long {
     font-size: clamp(2.1rem, 10.5vw, 3.5rem);
     letter-spacing: 0.06em;
+}
+
+.neon-sign--pink .neon-script {
+    font-size: clamp(2.4rem, 11vw, 3.2rem);
 }
 
 /* a tube on its way out */
@@ -261,381 +291,563 @@ code {
     19%, 23%, 54% { opacity: 0.22; }
 }
 
-.tagline {
-    max-width: 20rem;
-    margin: 1.4rem auto 0;
-    text-align: center;
-    font-size: 1.125rem;
-    line-height: 1.5;
-    color: #e2dbc8;
-}
-
-/* ---------- wheatpaste posters (the two doors) ---------- */
-.poster {
+/* ===== 5. PLASTIC PANELS =====
+   The default box on every page: see-through purple plastic, like a
+   late-90s handheld, with faint circuit "guts" showing through.
+   .plastic is the homepage name; .sheet and .note (subpages) get the
+   same look further down, so those pages didn't need new markup. */
+.plastic,
+.sheet,
+.note {
     position: relative;
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='120'%3E%3Cg fill='none' stroke='%23c9a6ff' stroke-opacity='.16' stroke-width='2'%3E%3Cpath d='M0 30h50l14 14h60M20 90h40l10-10h70l16 16h24M120 0v20l12 12'/%3E%3Ccircle cx='50' cy='30' r='4'/%3E%3Ccircle cx='140' cy='80' r='4'/%3E%3Crect x='80' y='52' width='30' height='16' rx='2'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 180px 120px,
+        linear-gradient(160deg, rgba(150, 90, 240, 0.55), var(--plastic) 45%, rgba(52, 14, 110, 0.78));
+    -webkit-backdrop-filter: blur(6px) saturate(1.2);
+    backdrop-filter: blur(6px) saturate(1.2);
+    border: 2px solid var(--plastic-edge);
+    border-radius: 18px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 0 18px rgba(230, 200, 255, 0.28),
+        0 10px 0 var(--plastic-shadow),
+        0 14px 30px rgba(0, 0, 0, 0.55);
 }
 
-.poster-card {
-    display: block;
-    padding: 2.1rem 1.5rem 2.5rem;
-    color: var(--ink);
-    text-decoration: none;
-    background: var(--paper);
-    clip-path: var(--torn-a);
-    transform: rotate(var(--tilt, -1.5deg));
-    transition: transform 0.2s ease;
-}
-
-.poster--lime .poster-card {
-    --tilt: 1.2deg;
-    background: var(--poster-lime);
-    clip-path: var(--torn-b);
-}
-
-.poster-card:hover,
-.poster-card:focus-visible {
-    color: var(--ink);
-    transform: rotate(0deg) translateY(-3px);
-}
-
-/* clip-path hides an outline on the card itself, so the wrapper carries it */
-.poster-card:focus-visible { outline: none; }
-.poster:focus-within { outline: 3px dashed var(--yellow); outline-offset: 8px; }
-
-.poster-kicker {
-    display: block;
-    font-family: var(--font-marker);
-    font-size: 1rem;
-    color: var(--pink-deep);
-}
-
-.poster--lime .poster-kicker { color: #3a3a00; }
-
-.poster-title {
-    display: block;
-    margin-top: 0.35rem;
-    font-family: var(--font-grunge);
-    font-size: clamp(2.6rem, 12vw, 3.25rem);
-    line-height: 1;
-}
-
-.poster--lime .poster-title { font-size: clamp(3.4rem, 16vw, 4rem); }
-
-.poster-desc {
-    display: block;
-    margin-top: 0.75rem;
-    line-height: 1.5;
-}
-
-.poster-cta {
-    display: inline-block;
-    margin-top: 1.1rem;
-    padding: 0.75rem 1.1rem;
-    font-weight: 600;
-    background: var(--ink);
-    color: var(--poster-lime);
-}
-
-.poster--lime .poster-cta { color: #fff; }
-
-/* door no. 3 (Slash Gallery): orange paper, ink text */
-.poster--orange .poster-card {
-    --tilt: -0.8deg;
-    background: var(--orange);
-    clip-path: var(--torn-b);
-}
-
-.poster--orange .poster-kicker { color: var(--ink); }
-.poster--orange .poster-cta { color: var(--orange); }
-
-.tape {
+/* two little screw heads along the top, like the back of the handheld.
+   Subpage panels always have them; on the homepage add .has-screws. */
+.plastic.has-screws::before,
+.plastic.has-screws::after,
+.sheet::before,
+.sheet::after,
+.note::before,
+.note::after {
+    content: '';
     position: absolute;
-    top: -12px;
-    width: 92px;
-    height: 26px;
-    background: var(--tape);
-    pointer-events: none;
+    top: 12px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, #d8c4ff, #5b2ba8 70%);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35);
 }
 
-.tape--left { left: 26px; transform: rotate(-9deg); }
-.tape--mid { left: calc(50% - 48px); width: 96px; transform: rotate(3deg); }
-.tape--right { right: 120px; transform: rotate(6deg); }
+.plastic.has-screws::before,
+.sheet::before,
+.note::before { left: 12px; }
 
-/* small neon badge stuck to a poster */
-.neon-badge {
-    --tube: var(--neon-pink);
-    --core: #fff0f8;
-    position: absolute;
-    top: -18px;
-    right: 14px;
-    padding: 0.3rem 0.75rem;
-    font-family: var(--font-neon);
-    font-size: 1.125rem;
-    letter-spacing: 0.1em;
-    color: var(--core);
-    background: rgba(20, 18, 16, 0.85);
-    border: 3px solid var(--core);
-    border-radius: 10px;
-    text-shadow: 0 0 4px var(--tube), 0 0 12px var(--tube);
-    box-shadow: 0 0 6px var(--tube), 0 0 16px var(--tube), inset 0 0 6px color-mix(in srgb, var(--tube) 60%, transparent);
-    transform: rotate(4deg);
-    pointer-events: none;
+.plastic.has-screws::after,
+.sheet::after,
+.note::after { right: 12px; }
+
+/* the windbreaker stripe as a divider (homepage, above the contact panels) */
+.windbreaker {
+    height: 18px;
+    margin: 3rem 0 0;
+    border-radius: 4px;
+    background: linear-gradient(115deg,
+        var(--wb-teal) 0 18%, var(--wb-pink) 18% 34%, var(--wb-purple) 34% 52%,
+        var(--wb-yellow) 52% 63%, var(--wb-blue) 63% 82%, var(--wb-pink) 82% 100%);
+    opacity: 0.9;
 }
 
-.neon-badge--cyan {
-    --tube: var(--cyan);
-    --core: #eafdff;
-    transform: rotate(-3deg);
-}
-
-/* ---------- hypercolor strip ---------- */
-.hyper {
+/* ===== 6. LED MARQUEE (homepage) =====
+   The scrolling sign. Anything that moves for more than 5 seconds needs a
+   pause button, so it has one (main.js runs it).
+   CHANGE THIS: the speed is "led-scroll 38s" (bigger number = slower). */
+.led {
     display: flex;
-    flex-direction: column;
+    align-items: stretch;
     gap: 0.5rem;
+    max-width: 760px;
+    margin: 1rem auto 0;
+    padding: 0.4rem;
+    background: #050505;
+    border: 3px solid #2a2a2e;
+    border-radius: 8px;
+    box-shadow: inset 0 0 12px #000, 0 4px 0 #000;
 }
 
-.hyper-strip {
-    height: 72px;
-    transform: rotate(-1deg);
-    background:
-        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 4px),
-        repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 4px),
-        radial-gradient(ellipse 70px 90px at var(--hx) var(--hy), var(--yellow) 0%, var(--orange) 30%, rgba(255, 63, 164, 0) 75%),
-        linear-gradient(90deg, var(--hc-violet) 0%, var(--hc-purple) 45%, var(--hc-magenta) 100%);
-    box-shadow: 4px 4px 0 var(--shadow);
-    touch-action: pan-y;
-    cursor: crosshair;
-    transition: --hx 0.8s ease-out, --hy 0.8s ease-out;
+.led-window {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    padding: 0.3rem 0;
 }
 
-.hyper-strip.is-hot {
-    transition: none;
+/* the dot-matrix grid sits over the letters */
+.led-window::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, transparent 1.3px, rgba(5, 5, 5, 0.55) 1.7px) 0 0 / 3px 3px;
+    pointer-events: none;
 }
 
-.hyper-strip--thin {
-    --hx: 70%;
-    height: 40px;
-    transform: rotate(-0.8deg);
-    background:
-        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 4px),
-        repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 4px),
-        radial-gradient(ellipse 70px 60px at var(--hx) var(--hy), var(--yellow) 0%, var(--orange) 30%, rgba(255, 63, 164, 0) 75%),
-        linear-gradient(90deg, var(--hc-magenta) 0%, var(--hc-purple) 55%, var(--hc-violet) 100%);
+.led-track {
+    display: inline-flex;
+    margin: 0;
+    white-space: nowrap;
+    animation: led-scroll 38s linear infinite;
 }
 
-.hyper-caption {
-    font-family: var(--font-marker);
-    color: var(--paper-dim);
-    transform: rotate(-1deg);
+.led-track span {
+    padding-right: 3rem;
+    font: 1.5rem/1.2 var(--font-neon);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #ffc04d;
+    text-shadow: 0 0 3px #ff8a00, 0 0 8px #ff6a00;
 }
 
-/* ---------- reach me: stickers ---------- */
-.section-tag {
-    font-family: var(--font-marker);
-    font-weight: 400;
-    font-size: 1.625rem;
-    color: var(--paper);
+.led.is-paused .led-track {
+    animation-play-state: paused;
+}
+
+@keyframes led-scroll {
+    to { transform: translateX(-50%); }
+}
+
+.led-pause {
+    flex: none;
+    padding: 0 0.7rem;
+    font: 600 0.8125rem var(--font-badge);
+    color: #ffb22e;
+    background: #1d1d22;
+    border: 2px solid #3a3a42;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.led-pause:hover {
+    border-color: #ffb22e;
+}
+/* ===== 7. HOMEPAGE: the intro box + school photo =====
+   The intro sits in an RPG-style text box with a yellow name tag. */
+.intro {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: center;
+    margin: 2.75rem auto 0;
+    max-width: 860px;
+    padding: 2rem 1.25rem 2.25rem;
+}
+.speaker {
+    position: absolute;
+    top: -1.05rem;
+    left: 1.4rem;
+    margin: 0;
+    padding: .15rem .85rem;
+    background: var(--wb-yellow);
+    color: #1a0a33;
+    border: 2px solid #1a0a33;
+    border-radius: 8px;
+    font: 1rem/1.3 var(--font-neon);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    box-shadow: 3px 3px 0 #1a0a33;
+}
+/* ===== PICTURE DAY: the one laser moment =====
+   A school-photo print: white border, laser backdrop, and the
+   background-removed avatar sitting in front of it.
+   To swap the photo: replace /img/school-photo-cutout.png (a transparent PNG). */
+.portrait {
+    width: 150px;
+    margin: 0;
+    padding: 7px 7px 7px;
+    background: #f4f1ea;           /* the photo paper border */
+    border-radius: 4px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.5), 0 0 24px rgba(255, 95, 192, .35);
     transform: rotate(-2deg);
 }
-
-.stickers {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 0.9rem;
+.portrait .photo {
+    position: relative;
+    aspect-ratio: 4 / 5;            /* school photos are taller than wide */
+    overflow: hidden;
+    background: url('/img/lasers.svg') center / cover;
 }
-
-.sticker {
-    display: inline-flex;
-    align-items: center;
-    min-height: 48px;
-    padding: 0 1.25rem;
+/* soft studio light behind the head */
+.portrait .photo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 38%, rgba(255,255,255,.22), transparent 60%);
+}
+.portrait img {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 96%;
+    height: auto;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 0 6px rgba(0,0,0,.55));
+}
+.tagline {
+    margin: 0;
+    max-width: 38rem;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--text);
+}
+.place {
     font-weight: 600;
-    color: var(--ink);
-    text-decoration: none;
-    background: var(--sticker, var(--paper));
-    border-radius: var(--round, 12px);
-    box-shadow: 3px 3px 0 var(--shadow);
-    transform: rotate(var(--tilt, 0deg));
-    transition: transform 0.15s ease;
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--u, var(--wb-yellow));
+}
+.place[data-spot="garden"] { --u: var(--wb-lime); }
+.place[data-spot="now"] { --u: var(--cyan); }
+.place[data-spot="stream"] { --u: var(--wb-orange); text-decoration-style: dashed; }
+.place[data-spot="slashes"] { --u: var(--wb-pink); }
+.more {
+    position: absolute;
+    right: 1.3rem;
+    bottom: .7rem;
+    color: var(--wb-yellow);
+    font-size: .9rem;
+    animation: nudge 1.2s steps(2) infinite;
+}
+@keyframes nudge { 50% { transform: translateY(3px); } }
+
+/* links that warm up when you touch them (a nod to the old Hypercolor strip) */
+.hc {
+    transition: color .4s, text-shadow .4s;
+}
+.hc:hover, .hc:focus-visible, .hc.is-lit {
+    color: transparent;
+    background: linear-gradient(90deg, #ff5fa2, #ffe94e 45%, #5ad1ff);
+    -webkit-background-clip: text;
+    background-clip: text;
 }
 
-.sticker:hover,
-.sticker:focus-visible {
-    color: var(--ink);
-    transform: rotate(0deg) scale(1.05);
+
+/* ===== 8. HOMEPAGE: the alley and its four spots =====
+   A brick wall with spray-paint graffiti (inline SVG in index.html), string
+   lights, and four objects. Each object is a link; the Stream TV isn't yet. */
+.alley {
+    position: relative;
+    margin-top: 3rem;
+    padding: 4.5rem 1rem 1.5rem;
+    border-radius: 14px 14px 6px 6px;
+    background:
+        linear-gradient(rgba(11,8,24,0), rgba(11,8,24,.35)),
+        url('/img/bricks.svg') 0 0 / 120px 60px;
+    box-shadow: inset 0 0 60px #000;
+    overflow: hidden;
 }
-
-/* torn sticker: clip-path eats box-shadow and outline, so the <li> carries both */
-.sticker-torn {
-    filter: drop-shadow(3px 3px 0 var(--shadow));
-    transform: rotate(-3deg);
-}
-
-.sticker-torn .sticker {
-    padding: 0 1.4rem;
-    border-radius: 0;
-    box-shadow: none;
-    clip-path: var(--torn-sticker);
-    transform: none;
-}
-
-.sticker-torn .sticker:focus-visible { outline: none; }
-.sticker-torn:focus-within { outline: 3px dashed var(--yellow); outline-offset: 4px; }
-
-.sticker--pink { --sticker: var(--pink); }
-.sticker--paper { --sticker: var(--paper); --round: 12px; --tilt: 2deg; }
-.sticker--blue { --sticker: var(--blue); --round: 999px; --tilt: -1deg; }
-.sticker--orange { --sticker: var(--orange); --round: 6px; --tilt: 3deg; }
-
-/* ---------- find me elsewhere ---------- */
-.elsewhere {
-    padding-top: 1.4rem;
-    border-top: 2px dashed rgba(236, 230, 214, 0.25);
-}
-
-.elsewhere h2 {
-    font-size: 0.875rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--muted);
-}
-
-.elsewhere ul {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    margin-top: 0.4rem;
-    line-height: 2;
-}
-
-.elsewhere li:not(:last-child)::after {
-    content: '/';
-    margin: 0 0.4em;
-    color: var(--muted);
-}
-
-/* ---------- webring strip (homepage; the ring needs it visible here) ---------- */
-.webring {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.4rem 0;
-    font-family: var(--font-marker);
-    font-size: 1.05rem;
-    color: var(--paper-dim);
+.alley-title {
+    margin: 0 0 .25rem;
     text-align: center;
+    font: 1.1rem/1.2 var(--font-marker);
+    color: var(--text-dim);
 }
-
-.webring > a {
-    display: inline-flex;
-    align-items: center;
+.graffiti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.spots, .alley-title { position: relative; }
+.string-lights {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 60px;
+}
+.spots {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.spots > li {
+    display: flex;
     justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
-    font-family: var(--font-body);
-    font-size: 1.5rem;
-    font-weight: 600;
-    text-decoration: none;
+    padding: 1.75rem 0 0;
 }
-
-/* ---------- footers ---------- */
-.xerox {
+.spot {
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
-    padding: 1rem 1.1rem;
-    color: var(--ink);
-    background: var(--paper);
-    transform: rotate(-0.8deg);
+    align-items: center;
+    width: 100%;
+    max-width: 240px;
+    padding-bottom: 1rem;
+    text-decoration: none;
+    color: var(--text);
+    border-radius: 12px;
 }
-
-.xerox a { color: var(--ink); }
-.xerox a:hover { color: var(--pink-deep); }
-
-/* hidden until /api/hits answers with a real number */
-.hit-counter {
-    font-family: var(--font-marker);
+.defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.spot svg {
+    display: block;
+    width: 200px;
+    height: 240px;
+    overflow: visible;
+    transition: transform .25s ease, filter .25s ease;
 }
-
-.counter-digits b {
-    font-weight: 400;
+.spot-sign {
+    --glow: var(--wb-lime);
+    margin-bottom: .6rem;
+    padding: .2rem .8rem .3rem;
+    border: 2px solid #fff;
+    border-radius: 10px;
+    font: 1.15rem/1.2 var(--font-neon);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 0 4px var(--glow), 0 0 12px var(--glow);
+    box-shadow: 0 0 6px var(--glow), 0 0 16px var(--glow), inset 0 0 8px var(--glow);
+    background: rgba(5,4,12,.6);
 }
-
-.footer-hint {
-    font-size: 0.875rem;
-    color: #4d463c;
+.spot--now .spot-sign { --glow: var(--cyan); }
+.spot--stream .spot-sign { --glow: var(--wb-orange); border-color: #b9a58a; color: #d9cbb4; text-shadow: none; box-shadow: 0 0 4px rgba(255,159,28,.35); }
+.spot--slashes .spot-sign { --glow: var(--neon-pink); }
+.spot-cta {
+    display: inline-block;
+    margin-top: .5rem;
+    padding: .3rem .85rem;
+    font: 1rem/1.2 var(--font-neon);
+    letter-spacing: .04em;
+    color: #fff;
+    background: rgba(8, 6, 16, .82);
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 999px;
+    white-space: nowrap;
 }
-
-.page-footer {
-    padding: 0 0.375rem;
-    font-size: 0.9375rem;
-    color: var(--muted);
+a.spot:hover svg, a.spot:focus-visible svg, a.spot.is-lit svg {
+    transform: translateY(-6px) scale(1.03);
+    filter: drop-shadow(0 0 14px var(--lit, rgba(168,255,62,.55)));
 }
+a.spot:hover .spot-cta, a.spot:focus-visible .spot-cta, a.spot.is-lit .spot-cta { border-color: var(--lit-solid, var(--wb-lime)); box-shadow: 0 0 10px var(--lit-solid, var(--wb-lime)); }
+.spot--now { --lit-solid: var(--cyan); }
+.spot--slashes { --lit-solid: var(--neon-pink); }
+.spot--stream .spot-cta { color: #d9cbb4; }
+.spot--now { --lit: rgba(0,229,255,.55); }
+.spot--slashes { --lit: rgba(255,63,164,.6); }
+.spot--stream { cursor: default; }
+.spot--stream svg { filter: saturate(.75) brightness(.85); }
 
-/* ---------- subpages: header + paper sheet ---------- */
+/* TV static + arcade screen shimmer */
+.static { animation: static .35s steps(3) infinite; }
+@keyframes static { 33% { transform: translate(-6px, 4px); } 66% { transform: translate(5px, -3px); } }
+.attract { animation: attract 2.4s ease-in-out infinite; }
+@keyframes attract { 50% { opacity: .55; } }
+
+/* ===== 9. HOMEPAGE: the lower deck =====
+   Contact stickers, the visit counter + web badges, and the elsewhere links. */
+.deck {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 3rem;
+}
+.deck .plastic { padding: 1.6rem 1.4rem 1.5rem; }
+.deck h2 {
+    margin: 0 0 1rem;
+    font: 1.15rem/1.3 var(--font-neon);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #fff;
+    text-align: center;
+}
+.stickers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .75rem;
+    margin: 0; padding: 0; list-style: none;
+}
+/* windbreaker panel stickers: color blocks on a diagonal */
+.sticker {
+    display: inline-block;
+    min-width: 7.5rem;
+    padding: .5rem .6rem;
+    text-align: center;
+    font: 1.05rem/1.2 var(--font-marker);
+    color: #14071f;
+    text-decoration: none;
+    border: 3px solid #14071f;
+    border-radius: 10px;
+    box-shadow: 4px 4px 0 #14071f;
+    transition: transform .12s, box-shadow .12s;
+}
+.sticker:hover, .sticker:focus-visible { transform: translate(2px, 2px) rotate(-1deg); box-shadow: 2px 2px 0 #14071f; }
+/* the words sit on a dark patch, like the logo on a windbreaker */
+.sticker span {
+    display: inline-block;
+    padding: .1rem .55rem;
+    background: #14071f;
+    color: #fff;
+    border-radius: 6px;
+}
+.sticker--email { background: linear-gradient(120deg, var(--wb-pink) 0 22%, var(--wb-yellow) 22% 40%, var(--wb-teal) 40% 62%, var(--wb-purple) 62% 80%, var(--wb-pink) 80%); }
+.sticker--mastodon { background: linear-gradient(120deg, var(--wb-purple) 0 24%, var(--wb-teal) 24% 46%, #c9a6ff 46% 66%, var(--wb-yellow) 66% 82%, var(--wb-teal) 82%); }
+.sticker--bluesky { background: linear-gradient(120deg, var(--wb-blue) 0 20%, #7fc7ff 20% 44%, var(--wb-pink) 44% 62%, var(--wb-yellow) 62% 80%, var(--wb-blue) 80%); }
+.sticker--rss { background: linear-gradient(120deg, var(--wb-orange) 0 22%, var(--wb-lime) 22% 42%, var(--wb-pink) 42% 60%, var(--wb-yellow) 60% 78%, var(--wb-orange) 78%); }
+
+.counter { text-align: center; }
+.odometer {
+    display: inline-flex;
+    align-self: center;
+    gap: 3px;
+    padding: 6px;
+    background: #0a0a0c;
+    border: 2px solid #3a3a42;
+    border-radius: 6px;
+}
+.odometer b {
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 2.2rem;
+    font: 400 1.5rem/1 var(--font-neon);
+    color: var(--wb-lime);
+    text-shadow: 0 0 6px var(--wb-lime);
+    background: linear-gradient(#1a1a1f, #0d0d10 50%, #1a1a1f);
+    border-radius: 3px;
+}
+.counter p { margin: .6rem 0 0; color: var(--text-dim); font-size: .9375rem; }
+
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 0; padding: 0; list-style: none;
+}
+.badges img, .badge {
+    display: block;
+    width: 88px;
+    height: 31px;
+    image-rendering: pixelated;
+}
+.badge {
+    display: grid;
+    place-items: center;
+    font: 700 9px/1.05 var(--font-badge);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    text-align: center;
+    border: 1px solid #000;
+    box-shadow: inset 1px 1px 0 rgba(255,255,255,.6), inset -1px -1px 0 rgba(0,0,0,.45);
+}
+.badge--html { background: var(--wb-teal); color: #07222a; }
+.badge--cookies { background: var(--wb-yellow); color: #14071f; }
+.badge--indieweb { background: linear-gradient(90deg, var(--wb-pink), var(--wb-purple)); color: #fff; }
+.badge--dark { background: #000; color: var(--wb-lime); text-shadow: 0 0 4px var(--wb-lime); }
+
+.elsewhere ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .35rem .9rem;
+    margin: 0; padding: 0; list-style: none;
+}
+.elsewhere li + li::before { content: '/'; margin-right: .9rem; color: var(--wb-pink); }
+.elsewhere a { font-weight: 600; text-decoration-color: rgba(255,255,255,.4); text-underline-offset: 3px; }
+
+.webring {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    font-size: .9375rem;
+    color: var(--text-dim);
+}
+.webring a { color: #fff; }
+
+
+
+/* ===== 10. SUBPAGES: header, panels, footers =====
+   Every subpage uses the same skeleton (copied from now.html):
+   .page-header (back link, pink neon title sign, page stamp),
+   then either one long .sheet or a stack of .note panels. */
 .page-header {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1.1rem;
-    padding: 1.5rem 0.375rem 0;
+    padding-top: 1rem;
 }
 
+/* the thin windbreaker stripe under every page header (it replaced the Hypercolor strip) */
+.page-header::after {
+    content: '';
+    align-self: stretch;
+    height: 8px;
+    margin-top: 2rem;
+    border-radius: 4px;
+    background: var(--wb-stripe);
+    opacity: 0.9;
+}
+
+/* the back link: a dark pill with a neon edge on hover */
 .back-link {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    padding: 0 1rem;
-    font-weight: 600;
-    font-size: 0.9375rem;
-    color: var(--ink);
+    padding: 0.35rem 1rem;
+    font: 1rem/1.2 var(--font-neon);
+    letter-spacing: 0.04em;
+    color: #fff;
     text-decoration: none;
-    background: rgba(240, 232, 200, 0.85);
-    transform: rotate(-2deg);
+    background: rgba(8, 6, 16, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
 }
 
 .back-link:hover,
 .back-link:focus-visible {
-    color: var(--ink);
-    transform: rotate(0deg);
+    color: #fff;
+    border-color: var(--wb-lime);
+    box-shadow: 0 0 10px var(--wb-lime);
 }
 
-.page-stamp {
+/* the line under the title sign; a <time> inside it becomes the orange
+   date stamp from a 90s point-and-shoot camera */
+.page-stamp,
+.page-header > p {
     align-self: center;
+    max-width: 34rem;
+    margin: 1.4rem auto 0;
     text-align: center;
-    font-family: var(--font-marker);
-    color: var(--poster-lime);
+    font-size: 1.0625rem;
+    color: var(--text-dim);
 }
 
+.page-header > p + p {
+    margin-top: 0.5rem;
+}
+
+.page-header br {
+    display: none;
+}
+
+.page-header time {
+    display: inline-block;
+    padding: 0 0.35rem;
+    font: 1.15rem/1.3 var(--font-neon);
+    letter-spacing: 0.12em;
+    color: #ff9a1f;
+    text-shadow: 0 0 4px #ff6a00, 0 0 10px rgba(255, 106, 0, 0.6);
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: 4px;
+}
+
+.page-stamp a {
+    color: #fff;
+    text-decoration-color: var(--wb-teal);
+}
+
+main {
+    display: block;
+}
+
+/* ----- panels: one long .sheet, or a stack of .note panels ----- */
 .sheet {
-    position: relative;
     display: flex;
     flex-direction: column;
     gap: 1.6rem;
-    padding: 1.9rem 1.4rem 2.1rem;
-    line-height: 1.65;
-    color: #1d1a17;
-    background: var(--sheet);
+    margin-top: 2.5rem;
+    padding: 2.2rem 1.4rem 2rem;
 }
-
-.sheet::before {
-    content: '';
-    position: absolute;
-    top: -12px;
-    left: calc(50% - 55px);
-    width: 110px;
-    height: 26px;
-    background: rgba(240, 232, 200, 0.7);
-    transform: rotate(-2deg);
-}
-
-.sheet a { color: var(--pink-deep); }
-.sheet a:hover { color: var(--ink); }
 
 .sheet section {
     display: flex;
@@ -643,179 +855,360 @@ code {
     gap: 0.5rem;
 }
 
+/* sections in a long sheet are split by a short windbreaker stripe */
 .sheet section + section {
-    padding-top: 1.4rem;
-    border-top: 2px dashed var(--paper-rule);
+    padding-top: 1.6rem;
+    border-top: 0;
+    background: var(--wb-stripe) top center / 40% 4px no-repeat;
 }
 
-.sheet h2 {
-    font-family: var(--font-grunge);
-    font-weight: 400;
-    font-size: 1.75rem;
-    line-height: 1.1;
-    color: var(--ink);
-}
-
-.sheet h3 {
-    margin-top: 0.4rem;
-    font-family: var(--font-marker);
-    font-weight: 400;
-    font-size: 1.1rem;
-}
-
-.sheet ul {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    padding-left: 1.25rem;
-}
-
-.page-footnote {
-    padding: 0 0.375rem;
-    font-size: 1rem;
-    color: var(--paper-dim);
-}
-
-/* ---------- now page: one torn wheatpaste note per section ---------- */
-/* the paper lives on ::before so clip-path tears it without clipping the tape (::after) */
 .notes {
-    display: flex;
-    flex-direction: column;
-    gap: 2.5rem;
-    padding-top: 0.75rem;
+    display: grid;
+    gap: 1.75rem;
+    margin-top: 2.5rem;
 }
 
 .note {
-    --note-bg: var(--paper);
-    --note-tear: var(--torn-a);
-    --note-tilt: -1deg;
-    position: relative;
-    isolation: isolate;
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    padding: 2rem 1.4rem 2.2rem;
-    line-height: 1.65;
-    color: #1d1a17;
-    transform: rotate(var(--note-tilt));
+    padding: 1.8rem 1.4rem 1.6rem;
 }
 
-.note::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--note-bg);
-    clip-path: var(--note-tear);
+/* TRY ME: how long the stripe under the small headings (Life / Work / Projects)
+   runs, and how thick it is. 100% = the full width of the panel.
+   Try 60%, 12rem, 250px... */
+.note,
+.sheet {
+    --stripe-length: 100%;
+    --stripe-height: 5px;
 }
 
-.note::after {
-    content: '';
-    position: absolute;
-    top: -12px;
-    left: var(--tape-x, 26px);
-    width: 92px;
-    height: 26px;
-    /* colored masking tape: the only color on the notes, so the reading stays on calm paper */
-    background: color-mix(in srgb, var(--tape-color, var(--poster-lime)) 70%, transparent);
-    transform: rotate(var(--tape-tilt, -8deg));
-    pointer-events: none;
-}
-
-.note:nth-child(4n + 2) {
-    --note-bg: var(--sheet);
-    --note-tear: var(--torn-b);
-    --note-tilt: 0.9deg;
-    --tape-color: var(--pink);
-    --tape-x: calc(50% - 46px);
-    --tape-tilt: 3deg;
-}
-
-.note:nth-child(4n + 3) {
-    --note-tilt: 0.6deg;
-    --note-tear: var(--torn-b);
-    --tape-color: var(--cyan);
-    --tape-x: calc(100% - 118px);
-    --tape-tilt: 7deg;
-}
-
-.note:nth-child(4n + 4) {
-    --note-bg: var(--sheet);
-    --note-tilt: -0.7deg;
-    --tape-color: var(--orange);
-    --tape-x: 40px;
-    --tape-tilt: -4deg;
-}
-
+/* every heading is Tilt Neon in caps, so the whole site reads as one set */
+.sheet h2,
 .note h2 {
-    font-family: var(--font-grunge);
-    font-weight: 400;
-    font-size: 1.75rem;
-    line-height: 1.1;
-    color: var(--ink);
+    margin: 0 0 0.6rem;
+    font: 1.5rem/1.2 var(--font-neon);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+    color: #fff;
+    text-shadow: 0 0 8px rgba(255, 63, 164, 0.7);
 }
 
-.note ul {
+.sheet h2 {
+    text-align: left;
+}
+
+.sheet h3,
+.note h3 {
+    margin: 1rem 0 0.2rem;
+    font: 1.15rem/1.2 var(--font-neon);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+/* the windbreaker stripe under each small heading (it stands in for the old <hr>) */
+.note h3::after {
+    content: '';
+    display: block;
+    width: var(--stripe-length);
+    height: var(--stripe-height);
+    margin-top: 0.3rem;
+    border-radius: 3px;
+    background: var(--wb-stripe);
+}
+
+.note h2 + h3 { margin-top: 0; }
+.note hr { display: none; }
+
+.sheet p,
+.note p {
+    margin: 0;
+}
+
+.sheet ul,
+.sheet ol,
+.note ul,
+.note ol {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    padding-left: 1.25rem;
+    gap: 0.45rem;
+    margin: 0.3rem 0 0;
+    padding-left: 1.4rem;
 }
 
-/* /then: one note per past /now update; its old section headings become h3s.
-   Long notes get extra bottom room so the torn edge never bites the last line. */
-.then-entry { padding-bottom: 3.25rem; }
-
-.then-entry h3 {
-    margin-top: 0.75rem;
-    font-family: var(--font-marker);
-    font-weight: 400;
-    font-size: 1.2rem;
-    color: var(--ink);
+/* yellow stars for bullets */
+.sheet ul > li::marker,
+.note ul > li::marker {
+    content: '★ ';
+    color: var(--wb-yellow);
 }
 
-.note a { color: var(--pink-deep); }
-.note a:hover { color: var(--ink); }
+.page-footnote {
+    max-width: 38rem;
+    margin: 2.25rem auto 0;
+    text-align: center;
+    font-size: 1rem;
+    color: var(--text-dim);
+}
 
-/* colored paper, like the homepage posters: add one of these next to "note".
-   Links go ink on color, since pink-deep fights the brighter papers. */
-.note--lime { --note-bg: var(--poster-lime); }
-.note--orange { --note-bg: var(--orange); }
-.note--pink { --note-bg: var(--pink); }
-.note--lime a, .note--orange a, .note--pink a { color: var(--ink); }
-/* plain masking tape, so a lime tape never vanishes on a lime note */
-.note--lime::after, .note--orange::after, .note--pink::after { background: var(--tape); }
+.page-footnote a {
+    text-decoration-color: var(--wb-orange);
+}
 
-/* slash gallery: each now-page note becomes a link card */
-.slash-card {
+/* /then: one panel per past /now update; the old section headings are h3s */
+.then-entry h2 time,
+.changelog-month h2 time {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    text-shadow: inherit;
+    background: none;
+    padding: 0;
+}
+
+/* /changelog: no stars, the months read as logs */
+.changelog-month ul > li::marker {
+    content: '▸ ';
+    color: var(--wb-lime);
+}
+
+/* optional colored panels (used to be colored paper): add next to "note" */
+.note--lime { --plastic: rgba(120, 200, 40, 0.55); }
+.note--orange { --plastic: rgba(255, 140, 20, 0.5); }
+.note--pink { --plastic: rgba(255, 46, 136, 0.5); }
+
+/* ----- footers ----- */
+.xerox,
+.page-footer {
+    margin-top: 2.5rem;
+    text-align: center;
+    font-size: 0.9375rem;
+    color: var(--text-dim);
+}
+
+.xerox p {
+    margin: 0.4rem 0;
+}
+
+.xerox a {
+    color: #fff;
+    text-decoration-color: rgba(255, 255, 255, 0.4);
+}
+
+/* the small visit counter in subpage footers: hidden until /api/hits
+   answers with a real number (main.js) */
+.hit-counter .counter-digits {
+    display: inline-flex;
+    gap: 2px;
+    vertical-align: middle;
+    padding: 3px;
+    background: #0a0a0c;
+    border: 1px solid #3a3a42;
+    border-radius: 4px;
+}
+
+.counter-digits b {
+    display: inline-grid;
+    place-items: center;
+    width: 1.05rem;
+    height: 1.45rem;
+    font: 400 1rem/1 var(--font-neon);
+    color: var(--wb-lime);
+    text-shadow: 0 0 5px var(--wb-lime);
+    background: linear-gradient(#1a1a1f, #0d0d10 50%, #1a1a1f);
+    border-radius: 2px;
+}
+
+/* ===== 11. PAGE EXTRAS ===== */
+/* =====================================================================
+   GAME CARTRIDGES: one cartridge per slash page
+   - Each <a class="cart"> is the whole clickable cartridge.
+   - The plastic color comes from --shell (and --shell-dark for the edges).
+     Pick one of the .cart--COLOR classes below, or make your own.
+   - The sticker color band comes from --band.
+   - The shell is cut with clip-path (the notched corner), and clip-path
+     eats outlines and shadows, so the focus ring and the drop shadow live
+     on the <a>, not on .shell.
+   ===================================================================== */
+.carts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem 1.5rem;
+    justify-items: center;
+    margin: 2.75rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+.cart {
+    --shell: rgba(130, 60, 220, .78);      /* default: see-through atomic purple */
+    --shell-dark: rgba(60, 20, 120, .9);
+    --band: var(--wb-pink);
+    display: block;
+    width: 100%;
+    max-width: 230px;
+    color: #14071f;
     text-decoration: none;
-    transition: transform 0.2s ease;
+    filter: drop-shadow(0 8px 0 rgba(10, 4, 22, .85)) drop-shadow(0 14px 18px rgba(0,0,0,.5));
+    transition: transform .2s ease, filter .2s ease;
+}
+.cart:hover, .cart:focus-visible {
+    transform: translateY(-8px) rotate(-1deg);
+    filter: drop-shadow(0 14px 0 rgba(10, 4, 22, .85)) drop-shadow(0 0 18px var(--band));
+}
+.cart:focus-visible { outline: 3px solid var(--focus); outline-offset: 6px; border-radius: 8px; }
+
+/* the plastic shell
+   Modeled on the shape of an old handheld game cartridge, with no logos:
+   - square 90-degree notch cut out of the top-right corner (clip-path)
+   - a recessed strip across the top with four grooves (.grip), broken in
+     the middle by a plate where our own name is pressed in
+   - a label with thin grey side bars: serial number on the left,
+     "THIS SIDE OUT" on the right
+   CHANGE THIS: the notch size is the 88% / 6% pair in clip-path. */
+.shell {
+    position: relative;
+    min-height: 270px;
+    padding: 26% 8% 18%;                   /* top room for the grip, bottom room for the arrow */
+    background:
+        /* the "guts" you can see through see-through plastic */
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='80'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='2'%3E%3Cpath d='M0 20h30l10 10h40M10 60h30l8-8h50'/%3E%3Crect x='60' y='40' width='24' height='12' rx='2'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 120px 80px,
+        linear-gradient(160deg, rgba(255,255,255,.28), transparent 35%),
+        var(--shell);
+    border-radius: 4px 0 10px 10px;
+    /* square notch in the top-right corner: straight down, straight across */
+    clip-path: polygon(0 0, 88% 0, 88% 6%, 100% 6%, 100% 100%, 0 100%);
+    box-shadow: inset 0 0 0 2px var(--shell-dark), inset 0 2px 0 rgba(255,255,255,.4);
+}
+/* the recessed strip across the top with four grooves */
+.grip {
+    position: absolute;
+    top: 9%;
+    left: 7%;
+    right: 7%;
+    height: 11%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;                  /* the oval-ish dip */
+    background:
+        repeating-linear-gradient(180deg, transparent 0 3px, var(--shell-dark) 3px 5px) center / 100% 20px no-repeat,
+        rgba(0, 0, 0, .14);
+    box-shadow: inset 0 2px 3px rgba(0,0,0,.35), inset 0 -1px 0 rgba(255,255,255,.25);
+}
+/* the plate in the middle that breaks the grooves; our name, pressed in */
+.grip span {
+    padding: .15rem .55rem;
+    background: var(--shell);
+    border-radius: 4px;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,.35);
+    font: .6rem/1 var(--font-neon);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--shell-dark);
+    text-shadow: 0 1px 0 rgba(255,255,255,.35);   /* embossed look */
+    white-space: nowrap;
+}
+/* embossed arrow at the bottom */
+.shell::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 5%;
+    width: 0; height: 0;
+    transform: translateX(-50%);
+    border: 9px solid transparent;
+    border-top: 11px solid var(--shell-dark);
+    border-bottom: 0;
+    opacity: .7;
 }
 
-a.slash-card:hover,
-a.slash-card:focus-visible {
-    color: #1d1a17;
-    transform: rotate(0deg) translateY(-3px);
+/* the sticker label, with the grey side bars drawn by padding + ::before/::after */
+.label {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 180px;
+    padding: 0 16px;                       /* room for the two grey bars */
+    background:
+        linear-gradient(90deg, #8d8a93 0 14px, transparent 14px calc(100% - 14px), #8d8a93 calc(100% - 14px)),
+        #f4f1ea;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,.15);
+}
+/* left bar: serial number (set per cartridge with data-serial="...") */
+.label::before,
+.label::after {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    writing-mode: vertical-rl;
+    font: 600 .5rem/1 Verdana, sans-serif;
+    letter-spacing: .12em;
+    color: #f4f1ea;
+}
+.label::before { content: attr(data-serial); left: 0; transform: rotate(180deg); }
+/* right bar: the classic reminder */
+.label::after  { content: 'THIS SIDE OUT \25B8'; right: 0; }
+.label h2 {
+    margin: 0;
+    padding: .35rem .6rem .3rem;
+    background: var(--band);
+    font: 1.35rem/1.1 var(--font-neon);
+    letter-spacing: .04em;
+    color: var(--band-ink, #fff);        /* set --band-ink: #14071f on light bands */
+    text-shadow: 0 1px 0 rgba(0,0,0,.25);
+}
+/* a thin windbreaker stripe under the band */
+.label h2::after {
+    content: '';
+    display: block;
+    height: 4px;
+    margin: .3rem -.6rem -.3rem;   /* stretches to the grey bars */
+    background: linear-gradient(90deg, var(--wb-teal) 0 25%, var(--wb-yellow) 25% 45%, var(--wb-purple) 45% 70%, var(--wb-pink) 70%);
+}
+.label p {
+    flex: 1;
+    margin: 0;
+    padding: .5rem .6rem 0;
+    font-size: .875rem;
+    line-height: 1.35;
+    color: #1d1426;
+}
+.cart-cta {
+    display: block;
+    padding: .4rem .6rem .5rem;
+    font: .9rem/1.2 var(--font-marker);
+    color: #4a1f9e;
 }
 
-/* the paper is ::before, so the card itself can carry the focus ring */
-a.slash-card:focus-visible {
-    outline: 3px dashed var(--yellow);
-    outline-offset: 6px;
-}
+/* ----- cartridge plastic colors (swap these freely) ----- */
+.cart--purple { --shell: rgba(130, 60, 220, .78); --shell-dark: rgba(60, 20, 120, .9); }
+.cart--clear  { --shell: rgba(220, 225, 240, .42); --shell-dark: rgba(120, 125, 150, .8); }
+.cart--teal   { --shell: rgba(0, 184, 201, .72);   --shell-dark: rgba(0, 90, 100, .9); }
+.cart--lime   { --shell: rgba(168, 255, 62, .62);  --shell-dark: rgba(70, 120, 20, .9); }
+.cart--pink   { --shell: rgba(255, 46, 136, .62);  --shell-dark: rgba(130, 0, 60, .9); }
+.cart--gray   { --shell: #a8a6ad;                  --shell-dark: #6c6a72; }   /* the original grey brick era */
 
-.slash-card h2 { font-size: 2.1rem; }
+/* ----- coming-soon cartridges: not links, blank hand-written label ----- */
+.cart--soon { cursor: default; filter: drop-shadow(0 8px 0 rgba(10,4,22,.85)) saturate(.6); }
+.cart--soon .label h2 { background: #6c6a72; }
+.cart--soon .cart-cta { color: #6c6a72; }
+.cart--soon:hover { transform: none; }
 
-.slash-cta {
-    margin-top: 0.25rem;
-    font-family: var(--font-marker);
-    color: var(--pink-deep);
-}
-
-.slash-card--soon .slash-cta { color: #5a5248; }
-
-/* links page: blogroll, buttons */
-.sheet .blogroll {
+@media (min-width: 520px) { .carts { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 760px) { .carts { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 960px) { .carts { grid-template-columns: repeat(4, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .cart { transition: none; } }
+/* ----- /links: blogroll, buttons ----- */
+.note .blogroll {
     gap: 0.85rem;
 }
 
@@ -830,11 +1223,11 @@ a.slash-card:focus-visible {
     font-size: 0.8rem;
     text-decoration: none;
     color: var(--ink);
-    background: var(--orange);
+    background: var(--wb-orange);
 }
 
-.sheet .feed-link { color: var(--ink); }
-.sheet .feed-link:hover { color: var(--ink); background: var(--poster-lime); }
+.note .feed-link { color: var(--ink); }
+.note .feed-link:hover { color: var(--ink); background: var(--wb-lime); }
 
 /* links page: the blogroll as a mixtape. A cassette (about the 100:64 shape
    of a real one) sits over a two-sided track list. Not .tape: that name is
@@ -843,7 +1236,7 @@ a.slash-card:focus-visible {
     margin: 2.6rem 0;
     padding: 1.6rem 0 0.4rem;
     color: var(--paper);
-    background: var(--concrete-hi);
+    background: rgba(12, 8, 24, 0.85);
     border: 2px solid var(--shadow);
     border-radius: 10px;
     box-shadow: 0 10px 0 var(--shadow);
@@ -911,7 +1304,7 @@ a.slash-card:focus-visible {
     margin: 0;
     font-family: var(--font-marker);
     font-size: clamp(0.6rem, 2.3vw, 0.8rem);
-    color: var(--pink-deep);
+    color: #a8004a;
 }
 
 .cassette-stripes {
@@ -920,7 +1313,7 @@ a.slash-card:focus-visible {
     right: 0;
     bottom: 0;
     height: 46%;
-    background: linear-gradient(var(--neon-pink) 0 33%, var(--orange) 33% 66%, var(--poster-lime) 66%);
+    background: linear-gradient(var(--neon-pink) 0 33%, var(--wb-orange) 33% 66%, var(--wb-lime) 66%);
     border-radius: 0 0 3px 3px;
 }
 
@@ -935,7 +1328,7 @@ a.slash-card:focus-visible {
     align-items: center;
     justify-content: space-between;
     padding: 0 6%;
-    background: var(--ink);
+    background: rgba(0, 0, 0, 0.55);
     border: 2px solid var(--shadow);
     border-radius: 999px;
 }
@@ -962,7 +1355,7 @@ a.slash-card:focus-visible {
     position: absolute;
     inset: 32%;
     border-radius: 50%;
-    background: var(--ink);
+    background: rgba(0, 0, 0, 0.55);
 }
 
 .cassette-side {
@@ -970,7 +1363,7 @@ a.slash-card:focus-visible {
     z-index: 2;
     top: 42%;
     left: 3%;
-    font-family: var(--font-grunge);
+    font-family: var(--font-neon);
     font-size: clamp(1.1rem, 5vw, 1.8rem);
 }
 
@@ -1034,7 +1427,7 @@ a.slash-card:focus-visible {
 .track-no {
     min-width: 1.6rem;
     font-family: var(--font-neon);
-    color: var(--orange);
+    color: var(--wb-orange);
 }
 
 .track-name {
@@ -1042,13 +1435,13 @@ a.slash-card:focus-visible {
     color: var(--paper);
 }
 
-.track-name:hover { color: var(--poster-lime); }
+.track-name:hover { color: var(--wb-lime); }
 
 .track-note {
     margin: 0.2rem 0 0;
     font-size: 0.88rem;
     line-height: 1.55;
-    color: var(--muted);
+    color: var(--text-dim);
 }
 
 .buttons img {
@@ -1063,7 +1456,7 @@ a.slash-card:focus-visible {
     line-height: 1.5;
     white-space: pre-wrap;
     word-break: break-all;
-    background: var(--ink);
+    background: rgba(0, 0, 0, 0.55);
 }
 
 .snippet code {
@@ -1071,7 +1464,7 @@ a.slash-card:focus-visible {
 }
 
 /* colophon swatches */
-.sheet .swatches {
+.swatches {
     list-style: none;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
@@ -1092,19 +1485,35 @@ a.slash-card:focus-visible {
     width: 22px;
     height: 22px;
     background: var(--sw);
-    border: 2px solid var(--ink);
+    border: 2px solid #fff;
 }
 
-/* ---------- wider screens: use the room instead of a phone column ---------- */
+
+/* /links: the mixtape is this page's one guest style, so it keeps its own
+   dark tape-deck look inside the plastic kit */
+.mixtape .track-name:hover { color: var(--wb-yellow); }
+
+/* ===== 12. WIDER SCREENS, REDUCED MOTION, SPLATS ===== */
+@media (min-width: 560px) {
+    .spots { grid-template-columns: 1fr 1fr; }
+}
+
 @media (min-width: 760px) {
     .page {
-        max-width: 760px;
         padding-inline: 2rem;
     }
 
-    .sheet {
-        padding: 2.4rem 2.6rem 2.6rem;
+    .intro {
+        grid-template-columns: 170px 1fr;
+        align-items: center;
+        justify-items: start;
+        gap: 1.75rem;
+        padding: 2.2rem 2.25rem 2.4rem;
     }
+
+    .portrait { width: 170px; }
+
+    .sheet { padding: 2.6rem 2.6rem 2.4rem; }
 
     /* mixtape: side A and side B next to each other */
     .tracklist {
@@ -1116,93 +1525,63 @@ a.slash-card:focus-visible {
 }
 
 @media (min-width: 960px) {
-    /* homepage: posters side by side, contact bits share a row */
-    .wall {
-        max-width: 1080px;
-        padding-inline: 2.5rem;
-    }
+    .wall { padding-inline: 2.5rem; }
 
-    .tagline {
-        max-width: 34rem;
-        font-size: 1.25rem;
-    }
+    /* reading pages stay at a comfortable line length */
+    .page { max-width: 820px; }
 
-    .wall:not(.page) > main {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        column-gap: 3rem;
-        row-gap: 2.75rem;
+    /* the now page and the slash gallery spread out */
+    .page--wide { max-width: 1080px; }
+
+    .spots { grid-template-columns: repeat(4, 1fr); }
+
+    .deck { grid-template-columns: 1.3fr 1fr; }
+    .deck .reach { grid-column: 1; }
+    .deck .counter {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        align-self: stretch;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    .deck .elsewhere { grid-column: 1; }
+
+    /* /now: the first panel is tall on the left, the rest stack on the right */
+    .page--wide .notes:not(.slash-cards) {
+        grid-template-columns: 1.35fr 1fr;
+        grid-template-rows: auto 1fr;
         align-items: start;
     }
 
-    .wall:not(.page) > main > .doors,
-    .wall:not(.page) > main > .hyper,
-    .wall:not(.page) > main > .webring {
-        grid-column: 1 / -1;
+    .page--wide .notes:not(.slash-cards) > :first-child { grid-row: span 20; }
+
+    .note { padding: 2rem 2rem 1.8rem; }
+}
+
+/* motion off for anyone who asks for less of it */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+
+    .flicker,
+    .more,
+    .static,
+    .attract,
+    .led-track,
+    .mixtape:hover .reel {
+        animation: none;
     }
 
-    .doors {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 3rem;
-        align-items: stretch;
-    }
-
-    .doors .poster,
-    .doors .poster-card {
-        height: 100%;
-    }
-
-    /* door no. 3 runs the full width under the first two */
-    .doors .poster--wide {
-        grid-column: 1 / -1;
-    }
-
-    .poster-card {
-        padding: 2.5rem 2.25rem 2.9rem;
-    }
-
-    /* "elsewhere" sits beside the stickers, so its dashed rule moves to the side */
-    .wall:not(.page) .elsewhere {
-        padding-top: 0;
-        padding-left: 2.5rem;
-        border-top: 0;
-        border-left: 2px dashed rgba(236, 230, 214, 0.25);
-    }
-
-    .xerox {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: baseline;
-        column-gap: 2rem;
-        padding: 1.1rem 1.5rem;
-    }
-
-    /* reading pages stay at a comfortable line length; the now page spreads out */
-    .page {
-        max-width: 820px;
-    }
-
-    .page--wide {
-        max-width: 1080px;
-    }
-
-    .page--wide .notes {
-        display: block;
-        columns: 2;
-        column-gap: 3rem;
-    }
-
-    /* inline-block keeps each note (and its tape) whole instead of splitting it across columns */
-    .page--wide .note {
-        display: inline-flex;
-        width: 100%;
-        margin-bottom: 3rem;
+    .spot svg,
+    .sticker,
+    .hc,
+    .cart,
+    .skip-link {
+        transition: none;
     }
 }
 
-/* ---------- spray splat (click effect, injected by JS) ---------- */
+/* ----- spray splat (click effect, made by main.js) ----- */
 .splat {
     position: fixed;
     z-index: 50;
@@ -1214,60 +1593,4 @@ a.slash-card:focus-visible {
 @keyframes splat-fade {
     0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
     100% { opacity: 0; transform: translate(-50%, -50%) scale(1.4) rotate(20deg); }
-}
-
-/* ---------- party mode (konami / triple-click the sign) ---------- */
-/* filter lives on <html>: on <body> it would re-anchor every position: fixed layer */
-html.party {
-    animation: party-bg 1.6s linear infinite;
-}
-
-@keyframes party-bg {
-    0% { filter: hue-rotate(0deg); }
-    100% { filter: hue-rotate(360deg); }
-}
-
-html.party .neon-sign {
-    animation: party-shake 0.35s ease-in-out infinite;
-}
-
-@keyframes party-shake {
-    0%, 100% { transform: rotate(-1.5deg) scale(1); }
-    50% { transform: rotate(1.5deg) scale(1.03); }
-}
-
-.party-drop {
-    position: fixed;
-    top: -3rem;
-    z-index: 60;
-    font-size: 1.8rem;
-    pointer-events: none;
-    animation: party-fall linear forwards;
-}
-
-@keyframes party-fall {
-    to { transform: translateY(110vh) rotate(360deg); }
-}
-
-/* ---------- reduced motion: the party respects the guest list ---------- */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    .flicker,
-    html.party,
-    html.party .neon-sign,
-    .mixtape:hover .reel {
-        animation: none;
-    }
-
-    .poster-card,
-    .slash-card,
-    .sticker,
-    .back-link,
-    .hyper-strip,
-    .skip-link {
-        transition: none;
-    }
 }
