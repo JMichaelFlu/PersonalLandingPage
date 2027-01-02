@@ -26,7 +26,7 @@
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <meta name="theme-color" content="#1f1d1b">
+    <meta name="theme-color" content="#0b0818">
     <link rel="preload" href="/fonts/tilt-neon.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/style.css">
     <link rel="webmention" href="https://webmention.io/fluharty.link/webmention">
@@ -46,81 +46,73 @@
         </header>
 
         <main id="main-content">
-            <!-- One card per slash page. To add a page: copy a card, change href, name and blurb.
-                 Cards are plain links, so the whole torn note is clickable. Tape colors cycle on their own. -->
-            <nav class="notes slash-cards" aria-label="Slash pages">
-                <a class="note slash-card" href="/now">
+            <!-- ===== THE CARTRIDGE SHELF =====
+                 One game cartridge per slash page (the look is explained in style.css,
+                 search for GAME CARTRIDGES). To add a page: copy one <li>, then change the
+                 href, data-serial (the little code on the left edge of the label), the name,
+                 the blurb and the button text. Pick the plastic with a cart--COLOR class
+                 (purple, clear, teal, lime, pink, gray) and the label band with --band. -->
+            <nav aria-label="Slash pages">
+                <ul class="carts">
+                <li><a class="cart cart--purple" href="/now" style="--band: var(--wb-pink)"><div class="shell"><span class="grip" aria-hidden="true"><span>Fluharty Alley</span></span><div class="label" data-serial="FLA-NOW-USA">
                     <h2>/now</h2>
-                    <p>The "previously, on..." of my life, reported here in a semi timely fashion. Follow the feed to
-                        stay updated.</p>
-                    <span class="slash-cta">Read my logs →</span>
-                </a>
-
-                <a class="note slash-card" href="/ai">
+                    <p>The "previously, on..." of my life, reported here in a semi timely fashion. Follow the feed to stay updated.</p>
+                    <span class="cart-cta">Read my logs →</span>
+                </div></div></a></li>
+                <li><a class="cart cart--clear" href="/ai" style="--band: var(--wb-teal)"><div class="shell"><span class="grip" aria-hidden="true"><span>Fluharty Alley</span></span><div class="label" data-serial="FLA-AI-USA">
                     <h2>/ai</h2>
-                    <p>Rundown of how AI tools are used in my projects and a link to more expanded thoughts on the
-                        topic.</p>
-                    <span class="slash-cta">Flip through the policy→</span>
-                </a>
-
-                <a class="note slash-card" href="/links">
+                    <p>Rundown of how AI tools are used in my projects and a link to more expanded thoughts on the topic.</p>
+                    <span class="cart-cta">Flip through the policy→</span>
+                </div></div></a></li>
+                <li><a class="cart cart--teal" href="/links" style="--band: var(--wb-orange); --band-ink: #14071f"><div class="shell"><span class="grip" aria-hidden="true"><span>Fluharty Alley</span></span><div class="label" data-serial="FLA-LINKS-USA">
                     <h2>/links</h2>
-                    <p>This page explains my adult obsessions with stickers and buttons. Here are some of my favorite
-                        sites to spend time on. Plus, Webrings! .</p>
-                    <span class="slash-cta">Find your next favorite site →</span>
-                </a>
-
-                <a class="note slash-card" href="/colophon">
+                    <p>This page explains my adult obsessions with stickers and buttons. Here are some of my favorite sites to spend time on. Plus, Webrings! .</p>
+                    <span class="cart-cta">Find your next favorite site →</span>
+                </div></div></a></li>
+                <li><a class="cart cart--gray" href="/colophon" style="--band: var(--wb-purple)"><div class="shell"><span class="grip" aria-hidden="true"><span>Fluharty Alley</span></span><div class="label" data-serial="FLA-CLPN-USA">
                     <h2>/colophon</h2>
-                    <p>How this place was put together. See the structure, the programs, and the design choices behind
-                        it all. Borrow whatever you like. </p>
-                    <span class="slash-cta">Peek under the hood →</span>
-                </a>
-
-                <a class="note slash-card" href="/changelog">
+                    <p>How this place was put together. See the structure, the programs, and the design choices behind it all. Borrow whatever you like.</p>
+                    <span class="cart-cta">Peek under the hood →</span>
+                </div></div></a></li>
+                <li><a class="cart cart--lime" href="/changelog" style="--band: var(--wb-blue)"><div class="shell"><span class="grip" aria-hidden="true"><span>Fluharty Alley</span></span><div class="label" data-serial="FLA-CHLG-USA">
                     <h2>/changelog</h2>
                     <!-- DRAFT (Claude): card blurb and CTA for Jacob to rewrite -->
                     <p>Every renovation in the alley, newest first, all the way back to the pop up shops.</p>
-                    <span class="slash-cta">Read the work orders →</span>
+                    <span class="cart-cta">Read the work orders →</span>
                     <!-- /DRAFT (Claude) -->
-                </a>
-
-                <a class="note slash-card" href="/privacy">
+                </div></div></a></li>
+                <li><a class="cart cart--pink" href="/privacy" style="--band: var(--wb-teal)"><div class="shell"><span class="grip" aria-hidden="true"><span>Fluharty Alley</span></span><div class="label" data-serial="FLA-PRIV-USA">
                     <h2>/privacy</h2>
-                    <p>What info do we take from you at the alley and why do we do it? Nutshell: pretty much nothing.
-                    </p>
-                    <span class="slash-cta">Squint at the tiny text →</span>
-                </a>
-
-                <!-- Planned pages go in a <div> (not a link) until they exist. Swap it for an <a> card on launch day. -->
-
-                <div class="note slash-card slash-card--soon">
+                    <p>What info do we take from you at the alley and why do we do it? Nutshell: pretty much nothing.</p>
+                    <span class="cart-cta">Squint at the tiny text →</span>
+                </div></div></a></li>
+                <!-- Planned pages are a <div class="cart cart--soon"> (not a link) until they exist.
+                     On launch day, swap the <div> for an <a href="/name" style="--band: ..."> and drop cart--soon. -->
+                <li><div class="cart cart--soon cart--gray"><div class="shell"><span class="grip" aria-hidden="true"><span>Fluharty Alley</span></span><div class="label" data-serial="FLA-POD-USA">
                     <h2>/podroll</h2>
                     <p>The blogroll for all your soft spoken conversations over the radio</p>
-                    <span class="slash-cta">Coming soon</span>
-                </div>
-
-                <div class="note slash-card slash-card--soon">
+                    <span class="cart-cta">Coming soon</span>
+                </div></div></div></li>
+                <li><div class="cart cart--soon cart--gray"><div class="shell"><span class="grip" aria-hidden="true"><span>Fluharty Alley</span></span><div class="label" data-serial="FLA-HELLO-USA">
                     <h2>/hello</h2>
                     <p>How can you contact me, which do I prefer, and a little bit of human connection.</p>
-                    <span class="slash-cta">Coming soon</span>
-                </div>
-
-                <a class="note slash-card" href="/then">
+                    <span class="cart-cta">Coming soon</span>
+                </div></div></div></li>
+                <li><a class="cart cart--purple" href="/then" style="--band: var(--wb-yellow); --band-ink: #14071f"><div class="shell"><span class="grip" aria-hidden="true"><span>Fluharty Alley</span></span><div class="label" data-serial="FLA-THEN-USA">
                     <h2>/then</h2>
                     <p>Did you miss a Now update and don't have an RSS archive? This is for you.</p>
                     <!-- DRAFT (Claude): CTA for Jacob to rewrite -->
-                    <span class="slash-cta">Dig through the old news →</span>
+                    <span class="cart-cta">Dig through the old news →</span>
                     <!-- /DRAFT (Claude) -->
-                </a>                
-
-                <div class="note slash-card slash-card--soon">
+                </div></div></a></li>
+                <li><div class="cart cart--soon cart--clear"><div class="shell"><span class="grip" aria-hidden="true"><span>Fluharty Alley</span></span><div class="label" data-serial="FLA-???-USA">
                     <h2>/???</h2>
                     <!-- DRAFT (Claude): blurb for the mystery card -->
                     <p>More slash pages are waiting for their turn on the wall. Check back.</p>
                     <!-- /DRAFT (Claude) -->
-                    <span class="slash-cta">Coming soon</span>
-                </div>
+                    <span class="cart-cta">Coming soon</span>
+                </div></div></div></li>
+                </ul>
             </nav>
         </main>
 

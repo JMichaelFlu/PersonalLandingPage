@@ -23,9 +23,10 @@
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <meta name="theme-color" content="#1f1d1b">
+    <meta name="theme-color" content="#0b0818">
     <link rel="preload" href="/fonts/tilt-neon.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/neonderthaw.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/permanent-marker.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/style.css">
     <link rel="webmention" href="https://webmention.io/fluharty.link/webmention">
 
@@ -58,115 +59,413 @@
 </head>
 
 <body class="h-card">
-    <a class="skip-link" href="#main-content">Jump to content</a>
+<!-- ===== SHARED DRAWING PIECES =====
+     Filters and gradients the alley drawings reuse: "spray" makes the graffiti look
+     spray-painted, the spill* gradients are colored light falling on the objects,
+     sideLight / topLight / glass / grime / rust are the shading. Nothing here shows by itself. -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+        <filter id="spray" x="-30%" y="-40%" width="160%" height="180%" color-interpolation-filters="sRGB">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="halo"/>
+            <feTurbulence type="fractalNoise" baseFrequency="1.8" numOctaves="1" seed="7" result="noise"/>
+            <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  9 0 0 0 -5.2" result="dots"/>
+            <feComposite in="halo" in2="dots" operator="in" result="speck"/>
+            <feComponentTransfer in="speck" result="speck2"><feFuncA type="linear" slope="2.4"/></feComponentTransfer>
+            <feGaussianBlur in="SourceGraphic" stdDeviation="1.3" result="core"/>
+            <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="2" result="rough"/>
+            <feDisplacementMap in="core" in2="rough" scale="3.5" result="coreRough"/>
+            <feMerge><feMergeNode in="speck2"/><feMergeNode in="coreRough"/></feMerge>
+        </filter>
+        <radialGradient id="grime"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        <radialGradient id="gshadow"><stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        <linearGradient id="sideLight" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
+        <linearGradient id="topLight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".3" stop-color="#fff" stop-opacity=".05"/><stop offset=".55" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <radialGradient id="spillLime"><stop offset="0" stop-color="#a8ff3e" stop-opacity=".5"/><stop offset="1" stop-color="#a8ff3e" stop-opacity="0"/></radialGradient>
+        <radialGradient id="spillYellow"><stop offset="0" stop-color="#ffe94e" stop-opacity=".55"/><stop offset="1" stop-color="#ffe94e" stop-opacity="0"/></radialGradient>
+        <radialGradient id="spillCyan"><stop offset="0" stop-color="#00e5ff" stop-opacity=".5"/><stop offset="1" stop-color="#00e5ff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="spillPink"><stop offset="0" stop-color="#ff3fa4" stop-opacity=".55"/><stop offset="1" stop-color="#ff3fa4" stop-opacity="0"/></radialGradient>
+        <radialGradient id="spillOrange"><stop offset="0" stop-color="#ff9f1c" stop-opacity=".5"/><stop offset="1" stop-color="#ff9f1c" stop-opacity="0"/></radialGradient>
+        <radialGradient id="spillTV"><stop offset="0" stop-color="#b9d4ff" stop-opacity=".45"/><stop offset="1" stop-color="#b9d4ff" stop-opacity="0"/></radialGradient>
+        <pattern id="rust" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="5" cy="7" r="2" fill="#5a2a10" fill-opacity=".5"/><circle cx="20" cy="18" r="1.5" fill="#3a1a08" fill-opacity=".5"/><circle cx="12" cy="26" r="2.5" fill="#000" fill-opacity=".2"/></pattern>
+    </defs>
+</svg>
+<a class="skip-link" href="#main-content">Jump to content</a>
 
-    <div class="wall">
-        <header class="hero">
-            <div class="neon-sign" id="wordmark">
-                <h1><span class="neon-script">Fluharty</span> <span class="neon-block">All<span
-                            class="flicker">e</span>y</span></h1>
-            </div>
-            <p class="tagline">Welcome to my little slice of the internet, affectionately called "The Alley". Stroll through the digital garden to read some of my notes on a wide variety of topics alongside some long-form musings. Wonder what I have been up to? The Stream (<i>coming soon!</i>) is the day to day, Now is big picture stuff. Finally, relax and have some fun learning more about me, my world, this site, and hopefully have a giggle or two while you peruse the Slash Gallery.
+<div class="wall">
+
+    <!-- ===== LED MARQUEE =====
+         The scrolling sign. The text is in the <p class="led-track"> below, written TWICE
+         (the second copy is aria-hidden) so the loop is seamless: change both copies together.
+         Speed: "led-scroll 38s" in style.css (bigger number = slower). -->
+    <!-- DRAFT (Claude): the marquee wording ("Welcome to the Alley", "Now open after dark"; the middle line is from your meta description) -->
+    <div class="led" id="led">
+        <div class="led-window">
+            <p class="led-track" style="margin:0">
+                <span>★ Welcome to the Alley ★ A nostalgic respite from a world that seems to be stuck in fast-forward ★ Now open after dark ★</span><span aria-hidden="true">★ Welcome to the Alley ★ A nostalgic respite from a world that seems to be stuck in fast-forward ★ Now open after dark ★</span>
             </p>
-        </header>
+        </div>
+        <button class="led-pause" type="button" aria-pressed="false">❚❚ Pause</button>
+    </div>
+    <!-- /DRAFT (Claude) -->
 
-        <main id="main-content">
-            <nav class="doors" aria-label="Main links">
-                <div class="poster">
-                    <a class="poster-card" href="https://garden.fluharty.link">
-                        <span class="poster-kicker">Door no. 1</span>
-                        <span class="poster-title">DIGITAL GARDEN</span>
-                        <span class="poster-desc">The <i>Bearly Tended Garden</i> is my public notes repository and main
-                            hub for my journey to Learn In Public.
-                            Fleeting thoughts, Personal Knowledge Slipbox, opinions nobody asked for, Rants, Musings,
-                            half-formed ideas and long-form essays and blog style posts.
-                            <br>
-                            The content in the garden will always be growing and changing as new information is
-                            gathered. Even evergreens find new roots to sprout. We are making every day a school
-                            day.</span>
-                        <span class="poster-cta">Step through the gate →</span>
-                    </a>
-                    <span class="tape tape--left" aria-hidden="true"></span>
-                    <!-- DRAFT (Claude): badge word -->
-                    <span class="neon-badge" aria-hidden="true">OPEN</span>
-                    <!-- /DRAFT (Claude) -->
+    <!-- ===== HERO: the hanging neon sign + the intro text box ===== -->
+    <header class="hero">
+        <div class="neon-sign" id="wordmark">
+            <h1><span class="neon-script">Fluharty</span> <span class="neon-block">All<span class="flicker">e</span>y</span></h1>
+        </div>
+
+        <section class="intro plastic has-screws" aria-label="Welcome">
+            <!-- The yellow name tag, like the speaker's name in a Game Boy RPG text box -->
+            <!-- DRAFT (Claude): the name tag text -->
+            <p class="speaker" aria-hidden="true">Cubby</p>
+            <!-- /DRAFT (Claude) -->
+            <!-- PICTURE DAY photo (see "PICTURE DAY" in style.css) -->
+            <figure class="portrait">
+                <div class="photo">
+                    <img src="/img/school-photo-cutout.png" width="400" height="400"
+                        alt="Illustrated portrait of Jacob in a backwards cap, smiling, posed school-photo style in front of a laser backdrop (AI-assisted: prompted, then hand-edited; background removed with Canva)">
                 </div>
+            </figure>
+            <p class="tagline">Welcome to my little slice of the internet, affectionately called "The Alley". Stroll through the <a class="place hc" data-spot="garden" href="https://garden.fluharty.link">digital garden</a> to read some of my notes on a wide variety of topics alongside some long-form musings. Wonder what I have been up to? <span class="place" data-spot="stream">The Stream</span> (<i>coming soon!</i>) is the day to day, <a class="place hc" data-spot="now" href="/now">Now</a> is big picture stuff. Finally, relax and have some fun learning more about me, my world, this site, and hopefully have a giggle or two while you peruse the <a class="place hc" data-spot="slashes" href="/slashes">Slash Gallery</a>.</p>
+            <span class="more" aria-hidden="true">▼</span>
+        </section>
+    </header>
 
-                <div class="poster poster--lime">
-                    <a class="poster-card" href="/now">
-                        <span class="poster-kicker">Door no. 2</span>
-                        <span class="poster-title">NOW PAGE</span>
-                        <span class="poster-desc">This regularly updated page will give you the rundown on what I am
-                            doing nowadays and some of the little things that remind me why life is worth living.</span>
-                        <span class="poster-cta">Take a Peek →</span>
+    <main id="main-content">
+        <nav class="alley" aria-labelledby="alley-title">
+            <!-- ===== GRAFFITI =====
+                 Each piece is one <svg x="..%" y="..%"> below: x and y place it on the wall
+                 (percent of the alley's width and height), rotate() tilts it.
+                 The sprayed look comes from the "spray" filter in the defs at the top of the body. -->
+            <!-- DRAFT (Claude): all the graffiti words (ALLEY, Cubby, FLU, BEARLY, stay rad, est. 2025, ★96) -->
+            <svg class="graffiti" aria-hidden="true">
+    <ellipse cx="12%" cy="70%" rx="18%" ry="16%" fill="url(#grime)"/><ellipse cx="82%" cy="18%" rx="16%" ry="14%" fill="url(#grime)"/><ellipse cx="55%" cy="96%" rx="30%" ry="10%" fill="url(#grime)"/>
+    <svg x="24%" y="44%" overflow="visible"><g transform="rotate(-6)" filter="url(#spray)" opacity=".78"><text x="0" y="0" font-size="66" fill="#ff2e88" stroke="#ffe94e" stroke-width="7" paint-order="stroke" letter-spacing="-5" font-family="Permanent Marker, cursive">ALLEY</text>
+   <path d="M22 4v20M78 6v30M140 4v14M196 2v24" stroke="#ff2e88" stroke-width="5" stroke-linecap="round"/>
+   <circle cx="22" cy="26" r="3.5" fill="#ff2e88"/><circle cx="78" cy="38" r="3.5" fill="#ff2e88"/><circle cx="196" cy="28" r="3.5" fill="#ff2e88"/></g></svg>
+    <svg x="12%" y="11%" overflow="visible"><g transform="rotate(-6)" filter="url(#spray)" opacity=".78"><text x="0" y="0" font-size="46" fill="none" stroke="#3ad6ff" stroke-width="3.5" font-family="Permanent Marker, cursive">Cubby</text>
+   <path d="M-4 12c40 8 90 6 150-12" fill="none" stroke="#3ad6ff" stroke-width="3.5" stroke-linecap="round"/></g></svg>
+    <svg x="80%" y="60%" overflow="visible"><g transform="rotate(8)" filter="url(#spray)" opacity=".78"><g fill="none" stroke="#a8ff3e" stroke-width="4.5" stroke-linecap="round">
+   <circle cx="0" cy="0" r="34"/><circle cx="-27" cy="-28" r="11"/><circle cx="27" cy="-28" r="11"/>
+   <path d="M-12 -6h.5M12 -6h.5" stroke-width="8"/><ellipse cx="0" cy="12" rx="10" ry="7"/>
+   <path d="M-30 20v22M28 24v16" stroke-width="3.5"/></g></g></svg>
+    <svg x="2%" y="60%" overflow="visible"><g transform="rotate(-14)" filter="url(#spray)" opacity=".78"><path d="M0 0l10-30 16 20 14-28 14 28 16-20 10 30z" fill="none" stroke="#ffe94e" stroke-width="4" stroke-linejoin="round"/>
+   <path d="M14 2v14M66 2v10" stroke="#ffe94e" stroke-width="3" stroke-linecap="round"/></g></svg>
+    <svg x="37%" y="16%" overflow="visible"><g transform="rotate(12)" filter="url(#spray)" opacity=".78"><path d="M0 -20l7 15 17 2-13 11 4 17-15-9-15 9 4-17-13-11 17-2z" fill="none" stroke="#ff9f1c" stroke-width="4" stroke-linejoin="round"/></g></svg>
+    <svg x="45%" y="72%" overflow="visible"><g transform="rotate(-80)" filter="url(#spray)" opacity=".78"><text font-size="28" fill="#c9a6ff" font-family="Permanent Marker, cursive">est. 2025</text></g></svg>
+    <svg x="6%" y="76%" overflow="visible"><g transform="rotate(-5)" filter="url(#spray)" opacity=".78"><text font-size="30" fill="#ff5fa2" font-family="Permanent Marker, cursive">stay rad</text>
+   <path d="M30 6v16M100 6v24" stroke="#ff5fa2" stroke-width="3" stroke-linecap="round"/></g></svg>
+    <svg x="86%" y="20%" overflow="visible"><g transform="rotate(-8)" filter="url(#spray)" opacity=".78"><text font-size="44" fill="#eafdff" stroke="#00b8c9" stroke-width="6" paint-order="stroke" font-family="Permanent Marker, cursive">FLU</text></g></svg>
+    <svg x="16%" y="58%" overflow="visible"><g transform="rotate(10)" filter="url(#spray)" opacity=".78"><path d="M0 0c-14-22-44-8-26 14L0 36l26-22c18-22-12-36-26-14z" fill="none" stroke="#ff2e88" stroke-width="4"/>
+   <path d="M-44 44L44 -14M34 -18l12 2-4 12" fill="none" stroke="#ffe94e" stroke-width="3.5" stroke-linecap="round"/></g></svg>
+    <svg x="52%" y="72%" overflow="visible"><g transform="rotate(-3)" filter="url(#spray)" opacity=".78"><path d="M0 0c14-14 28 14 42 0s28 14 42 0 28 14 42 0" fill="none" stroke="#a8ff3e" stroke-width="5" stroke-linecap="round"/></g></svg>
+    <svg x="46%" y="99%" overflow="visible"><g transform="rotate(-4)" filter="url(#spray)" opacity=".78"><text font-size="24" fill="none" stroke="#ff9f1c" stroke-width="3" font-family="Permanent Marker, cursive">BEARLY</text></g></svg>
+    <svg x="92%" y="42%" overflow="visible"><g transform="rotate(15)" filter="url(#spray)" opacity=".78"><text font-size="26" fill="#ffe94e" font-family="Permanent Marker, cursive">★96</text></g></svg>
+            </svg>
+            <!-- /DRAFT (Claude) -->
+            <svg class="string-lights" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 8 Q250 55 500 12 T1000 8" fill="none" stroke="#3a3540" stroke-width="2"/>
+                <g>
+                    <circle cx="60" cy="18" r="5" fill="#ff3fa4"/><circle cx="150" cy="30" r="5" fill="#ffe94e"/>
+                    <circle cx="240" cy="33" r="5" fill="#00e5ff"/><circle cx="330" cy="28" r="5" fill="#a8ff3e"/>
+                    <circle cx="420" cy="18" r="5" fill="#ff9f1c"/><circle cx="560" cy="14" r="5" fill="#ff3fa4"/>
+                    <circle cx="650" cy="24" r="5" fill="#00e5ff"/><circle cx="740" cy="28" r="5" fill="#ffe94e"/>
+                    <circle cx="830" cy="22" r="5" fill="#a8ff3e"/><circle cx="930" cy="12" r="5" fill="#ff9f1c"/>
+                </g>
+            </svg>
+            <!-- DRAFT (Claude): alley heading -->
+            <h2 class="alley-title" id="alley-title">Take a walk down the alley</h2>
+            <!-- /DRAFT (Claude) -->
+            <!-- ===== THE FOUR SPOTS =====
+                 One <li> per spot: a small neon sign, the drawing (an inline <svg>), and the caption pill.
+                 data-spot="..." ties each spot to the matching word in the intro, so they light up together.
+                 Inside each drawing, <g class="shade"> is the lighting layer (light spill, highlights, grime). -->
+            <ul class="spots">
+
+                <!-- 1. the garden gate -->
+                <li>
+                    <a class="spot spot--garden" data-spot="garden" href="https://garden.fluharty.link">
+                        <span class="spot-sign">Digital Garden</span>
+                        <svg viewBox="0 0 200 240" aria-hidden="true">
+                            <ellipse cx="100" cy="231" rx="84" ry="9" fill="url(#gshadow)"/>
+                            <defs>
+                                <radialGradient id="gardenGlow" cx="50%" cy="70%" r="60%">
+                                    <stop offset="0" stop-color="#a8ff3e" stop-opacity=".55"/>
+                                    <stop offset=".6" stop-color="#2d7a1a" stop-opacity=".35"/>
+                                    <stop offset="1" stop-color="#0b0818" stop-opacity="0"/>
+                                </radialGradient>
+                                <clipPath id="arch"><path d="M44 230V112a56 56 0 0 1 112 0v118z"/></clipPath>
+                            </defs>
+                            <path d="M44 230V112a56 56 0 0 1 112 0v118z" fill="#0f1a10"/>
+                            <path d="M44 230V112a56 56 0 0 1 112 0v118z" fill="url(#gardenGlow)"/>
+                            <!-- garden beyond the gate -->
+                            <g clip-path="url(#arch)">
+                                <path d="M44 200c20-14 40-6 56-14s40-4 56 6v40H44z" fill="#1d5a16"/>
+                                <circle cx="70" cy="196" r="4" fill="#ff5fa2"/><circle cx="120" cy="190" r="4" fill="#ffe94e"/>
+                                <circle cx="140" cy="200" r="3.5" fill="#ff9f1c"/><circle cx="92" cy="206" r="3" fill="#c9a6ff"/>
+                                <!-- iron bars -->
+                                <g stroke="#8f8aa0" stroke-width="3">
+                                    <path d="M58 60v170M72 60v170M86 60v170M100 60v170M114 60v170M128 60v170M142 60v170"/>
+                                    <path d="M44 150h112M44 214h112" stroke-width="4"/>
+                                </g>
+                                <g fill="#8f8aa0"><circle cx="100" cy="182" r="8" fill="none" stroke="#8f8aa0" stroke-width="3"/></g>
+                            </g>
+                            <path d="M44 230V112a56 56 0 0 1 112 0v118" fill="none" stroke="#b4aec6" stroke-width="5"/>
+                            <!-- brick pillars -->
+                            <g fill="#5a2a26">
+                                <rect x="14" y="70" width="30" height="160"/><rect x="156" y="70" width="30" height="160"/>
+                            </g>
+                            <g stroke="#2a1214" stroke-width="2">
+                                <path d="M14 95h30M14 120h30M14 145h30M14 170h30M14 195h30M156 95h30M156 120h30M156 145h30M156 170h30M156 195h30"/>
+                                <path d="M29 70v25M22 95v25M36 120v25M29 145v25M22 170v25M36 195v35M171 70v25M164 95v25M178 120v25M171 145v25M164 170v25M178 195v35"/>
+                            </g>
+                            <rect x="10" y="62" width="38" height="10" rx="2" fill="#7a3a33"/>
+                            <rect x="152" y="62" width="38" height="10" rx="2" fill="#7a3a33"/>
+                            <!-- lanterns -->
+                            <circle cx="29" cy="50" r="9" fill="#ffe94e"/><circle cx="29" cy="50" r="16" fill="#ffe94e" opacity=".2"/>
+                            <circle cx="171" cy="50" r="9" fill="#ffe94e"/><circle cx="171" cy="50" r="16" fill="#ffe94e" opacity=".2"/>
+                            <!-- vines -->
+                            <g fill="none" stroke="#4fbf3a" stroke-width="3" stroke-linecap="round">
+                                <path d="M40 230c-14-20 8-34-6-54s10-30-2-52 8-30 20-56"/>
+                                <path d="M160 230c14-24-10-36 4-58s-8-32 4-52-6-26-16-42"/>
+                            </g>
+                            <g fill="#6fe04a">
+                                <ellipse cx="30" cy="186" rx="6" ry="3" transform="rotate(-30 30 186)"/>
+                                <ellipse cx="38" cy="140" rx="6" ry="3" transform="rotate(25 38 140)"/>
+                                <ellipse cx="44" cy="96" rx="6" ry="3" transform="rotate(-20 44 96)"/>
+                                <ellipse cx="170" cy="176" rx="6" ry="3" transform="rotate(30 170 176)"/>
+                                <ellipse cx="160" cy="128" rx="6" ry="3" transform="rotate(-25 160 128)"/>
+                                <ellipse cx="158" cy="84" rx="6" ry="3" transform="rotate(20 158 84)"/>
+                            </g>
+                            <circle cx="34" cy="160" r="4" fill="#ff5fa2"/><circle cx="166" cy="150" r="4" fill="#ffe94e"/>
+                            <circle cx="52" cy="76" r="4" fill="#ff9f1c"/><circle cx="150" cy="98" r="4" fill="#ff5fa2"/>
+                        <g class="shade">
+    <rect x="14" y="70" width="30" height="160" fill="url(#sideLight)"/><rect x="156" y="70" width="30" height="160" fill="url(#sideLight)"/>
+    <rect x="14" y="170" width="30" height="60" fill="url(#rust)"/><rect x="156" y="170" width="30" height="60" fill="url(#rust)"/>
+    <ellipse cx="29" cy="80" rx="26" ry="30" fill="url(#spillYellow)"/><ellipse cx="171" cy="80" rx="26" ry="30" fill="url(#spillYellow)"/>
+    <circle cx="29" cy="50" r="26" fill="url(#spillYellow)"/><circle cx="171" cy="50" r="26" fill="url(#spillYellow)"/>
+    <circle cx="26" cy="47" r="3" fill="#fff"/><circle cx="168" cy="47" r="3" fill="#fff"/>
+    <path d="M58 60v170M86 60v170M114 60v170M142 60v170" stroke="#e8e4f4" stroke-opacity=".35" stroke-width="1" clip-path="url(#arch)" transform="translate(-1 0)"/>
+    <path d="M48 112a52 52 0 0 1 52-52" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
+    <ellipse cx="100" cy="236" rx="60" ry="10" fill="url(#spillLime)"/>
+    <path d="M44 230h112" stroke="#000" stroke-opacity=".4" stroke-width="3"/>
+</g>
+                        </svg>
+                        <span class="spot-cta">Step through the gate →</span>
                     </a>
-                    <span class="tape tape--mid" aria-hidden="true"></span>
-                    <!-- DRAFT (Claude): badge word -->
-                    <span class="neon-badge neon-badge--cyan" aria-hidden="true">LIVE</span>
-                    <!-- /DRAFT (Claude) -->
-                </div>
+                </li>
 
-                <div class="poster poster--orange poster--wide">
-                    <a class="poster-card" href="/slashes">
-                        <span class="poster-kicker">Door no. 3</span>
-                        <span class="poster-title">SLASH GALLERY</span>
-                        <span class="poster-desc">So named for the pages that we used to make and put behind the
-                            forward slash (/), now collected in one gallery. Some interesting, some nostalgic, and some
-                            just plain fun.</span>
-                        <span class="poster-cta">Wander the gallery →</span>
+                <!-- 2. the newspaper box -->
+                <li>
+                    <a class="spot spot--now" data-spot="now" href="/now">
+                        <span class="spot-sign">Now</span>
+                        <svg viewBox="0 0 200 240" aria-hidden="true">
+                            <ellipse cx="100" cy="231" rx="84" ry="9" fill="url(#gshadow)"/>
+                            <rect x="62" y="196" width="10" height="34" fill="#2a2a30"/>
+                            <rect x="128" y="196" width="10" height="34" fill="#2a2a30"/>
+                            <path d="M46 84q0-18 18-18h72q18 0 18 18v116H46z" fill="#00b8c9"/>
+                            <path d="M46 150h108v50H46z" fill="#008a99"/>
+                            <path d="M46 84q0-18 18-18h72q18 0 18 18" fill="none" stroke="#7ff0fa" stroke-width="3"/>
+                            <!-- window with today's paper -->
+                            <rect x="58" y="80" width="84" height="62" rx="4" fill="#cbeef3"/>
+                            <rect x="64" y="86" width="72" height="50" fill="#ece6d6"/>
+                            <text x="100" y="109" text-anchor="middle" font-family="Tilt Neon, sans-serif" font-size="20" fill="#141210" letter-spacing="2">NOW</text>
+                            <g stroke="#8a8170" stroke-width="2"><path d="M70 117h60M70 123h44M70 129h54"/></g>
+                            <rect x="58" y="80" width="84" height="62" rx="4" fill="#fff" opacity=".12"/>
+                            <path d="M62 84l26 0-22 54h-4z" fill="#fff" opacity=".18"/>
+                            <!-- coin box -->
+                            <rect x="114" y="158" width="28" height="30" rx="3" fill="#d9f7fa"/>
+                            <rect x="124" y="164" width="8" height="12" rx="2" fill="#14363a"/>
+                            <text x="80" y="176" text-anchor="middle" font-family="Permanent Marker, cursive" font-size="10" fill="#e6fbfd">WORD ON</text>
+                            <text x="80" y="188" text-anchor="middle" font-family="Permanent Marker, cursive" font-size="10" fill="#e6fbfd">THE STREET</text>
+                            <!-- a sticker someone slapped on it -->
+                            <circle cx="142" cy="74" r="11" fill="#ff2e88" transform="rotate(-10 142 74)"/>
+                            <!-- DRAFT (Claude): sticker word --><text x="142" y="78" text-anchor="middle" font-family="Tilt Neon, sans-serif" font-size="9" fill="#fff">LIVE</text><!-- /DRAFT (Claude) -->
+                        <g class="shade">
+    <path d="M46 84q0-18 18-18h72q18 0 18 18v116H46z" fill="url(#sideLight)"/>
+    <path d="M46 84q0-18 18-18h72q18 0 18 18v116H46z" fill="url(#topLight)" opacity=".6"/>
+    <path d="M46 170h108v30H46z" fill="url(#rust)"/>
+    <path d="M52 84q0-12 12-12h72" fill="none" stroke="#e6feff" stroke-width="2" stroke-opacity=".9"/>
+    <rect x="58" y="80" width="84" height="62" rx="4" fill="url(#glass)"/>
+    <ellipse cx="100" cy="60" rx="70" ry="26" fill="url(#spillCyan)"/>
+    <rect x="114" y="158" width="28" height="30" rx="3" fill="url(#sideLight)"/>
+    <rect x="62" y="196" width="10" height="34" fill="url(#sideLight)"/><rect x="128" y="196" width="10" height="34" fill="url(#sideLight)"/>
+    <ellipse cx="100" cy="234" rx="64" ry="8" fill="url(#spillCyan)" opacity=".5"/>
+</g>
+                        </svg>
+                        <span class="spot-cta">Take a Peek →</span>
                     </a>
-                    <span class="tape tape--right" aria-hidden="true"></span>
-                    <span class="neon-badge" aria-hidden="true">NEW</span>
-                </div>
-            </nav>
+                </li>
 
-            <section aria-labelledby="reach-me">
-                <h2 class="section-tag" id="reach-me">Connect With Me Directly</h2>
+                <!-- 3. the TV on a milk crate (not open yet) -->
+                <li>
+                    <div class="spot spot--stream" data-spot="stream">
+                        <span class="spot-sign">The Stream</span>
+                        <svg viewBox="0 0 200 240" aria-hidden="true">
+                            <ellipse cx="100" cy="231" rx="84" ry="9" fill="url(#gshadow)"/>
+                            <defs>
+                                <pattern id="snow" width="12" height="12" patternUnits="userSpaceOnUse">
+                                    <rect width="12" height="12" fill="#6e6a78"/>
+                                    <rect x="1" y="2" width="3" height="2" fill="#d8d4e2"/><rect x="7" y="1" width="2" height="2" fill="#2a2830"/>
+                                    <rect x="4" y="7" width="3" height="2" fill="#2a2830"/><rect x="9" y="8" width="2" height="3" fill="#eeeaf6"/>
+                                    <rect x="1" y="10" width="2" height="1" fill="#b0acba"/>
+                                </pattern>
+                                <clipPath id="screen"><rect x="48" y="92" width="88" height="72" rx="14"/></clipPath>
+                            </defs>
+                            <!-- antenna -->
+                            <g stroke="#9a96a6" stroke-width="3" stroke-linecap="round"><path d="M100 80L70 34M100 80l34-50"/></g>
+                            <circle cx="70" cy="34" r="4" fill="#9a96a6"/><circle cx="134" cy="30" r="4" fill="#9a96a6"/>
+                            <!-- milk crate -->
+                            <rect x="40" y="176" width="120" height="54" rx="3" fill="#ff9f1c"/>
+                            <g fill="#8a4a00"><rect x="50" y="186" width="16" height="12" rx="2"/><rect x="74" y="186" width="16" height="12" rx="2"/><rect x="98" y="186" width="16" height="12" rx="2"/><rect x="122" y="186" width="16" height="12" rx="2"/>
+                            <rect x="50" y="206" width="16" height="12" rx="2"/><rect x="74" y="206" width="16" height="12" rx="2"/><rect x="98" y="206" width="16" height="12" rx="2"/><rect x="122" y="206" width="16" height="12" rx="2"/></g>
+                            <!-- TV -->
+                            <rect x="34" y="80" width="134" height="98" rx="12" fill="#4a3f52"/>
+                            <rect x="34" y="80" width="134" height="98" rx="12" fill="none" stroke="#6d6078" stroke-width="3"/>
+                            <g clip-path="url(#screen)"><rect class="static" x="36" y="80" width="112" height="96" fill="url(#snow)"/></g>
+                            <rect x="48" y="92" width="88" height="72" rx="14" fill="none" stroke="#1d1822" stroke-width="3"/>
+                            <circle cx="152" cy="106" r="6" fill="#1d1822"/><circle cx="152" cy="126" r="6" fill="#1d1822"/>
+                            <g fill="#1d1822"><rect x="146" y="144" width="12" height="2"/><rect x="146" y="149" width="12" height="2"/><rect x="146" y="154" width="12" height="2"/></g>
+                            <!-- masking tape -->
+                            <g transform="rotate(-12 92 128)">
+                                <rect x="40" y="116" width="104" height="24" fill="#f3e6b0" opacity=".96"/>
+                                <text x="92" y="133" text-anchor="middle" font-family="Permanent Marker, cursive" font-size="13" fill="#2a1a10">COMING SOON</text>
+                            </g>
+                        <g class="shade">
+    <rect x="34" y="80" width="134" height="98" rx="12" fill="url(#sideLight)"/>
+    <rect x="34" y="80" width="134" height="98" rx="12" fill="url(#topLight)" opacity=".5"/>
+    <rect x="48" y="92" width="88" height="72" rx="14" fill="url(#glass)"/>
+    <ellipse cx="92" cy="128" rx="80" ry="60" fill="url(#spillTV)"/>
+    <ellipse cx="92" cy="186" rx="70" ry="16" fill="url(#spillTV)"/>
+    <rect x="40" y="176" width="120" height="54" rx="3" fill="url(#topLight)"/>
+    <rect x="40" y="176" width="120" height="54" rx="3" fill="url(#sideLight)" opacity=".7"/>
+    <path d="M40 178h120" stroke="#000" stroke-opacity=".5" stroke-width="4"/>
+    <path d="M38 88q0-6 6-6h110" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+</g>
+                        </svg>
+                        <span class="spot-cta">Coming soon!</span>
+                    </div>
+                </li>
+
+                <!-- 4. the arcade cabinet -->
+                <li>
+                    <a class="spot spot--slashes" data-spot="slashes" href="/slashes">
+                        <span class="spot-sign">Slash Gallery</span>
+                        <svg viewBox="0 0 200 240" aria-hidden="true">
+                            <ellipse cx="100" cy="231" rx="84" ry="9" fill="url(#gshadow)"/>
+                            <!-- cabinet body -->
+                            <path d="M52 30h96l6 10v190H46V40z" fill="#4a1f9e"/>
+                            <path d="M52 30h96l6 10v190h-10V44l-4-6H56l-4 6v186H46V40z" fill="#6a2bd9"/>
+                            <!-- marquee -->
+                            <rect x="56" y="38" width="88" height="26" rx="3" fill="#ff3fa4"/>
+                            <rect x="56" y="38" width="88" height="26" rx="3" fill="#fff" opacity=".25"/>
+                            <text x="100" y="58" text-anchor="middle" font-family="Tilt Neon, sans-serif" font-size="20" fill="#fff" letter-spacing="6">///</text>
+                            <!-- screen -->
+                            <rect x="60" y="72" width="80" height="62" rx="6" fill="#07060f"/>
+                            <g class="attract" stroke="#00e5ff" stroke-width="3" stroke-linecap="round">
+                                <path d="M72 124l14-40M92 124l14-40M112 124l14-40"/>
+                            </g>
+                            <rect x="66" y="80" width="10" height="6" fill="#ffe94e"/>
+                            <rect x="60" y="72" width="80" height="62" rx="6" fill="none" stroke="#2a1060" stroke-width="3"/>
+                            <!-- control panel -->
+                            <path d="M50 142h100l8 22H42z" fill="#2a1060"/>
+                            <line x1="72" y1="152" x2="72" y2="140" stroke="#cfcfd6" stroke-width="3"/>
+                            <circle cx="72" cy="138" r="6" fill="#ff2e88"/>
+                            <circle cx="104" cy="154" r="5" fill="#ffe94e"/><circle cx="120" cy="150" r="5" fill="#00e5ff"/><circle cx="136" cy="154" r="5" fill="#a8ff3e"/>
+                            <!-- coin door -->
+                            <rect x="80" y="180" width="40" height="36" rx="3" fill="#2a1060"/>
+                            <rect x="88" y="188" width="8" height="14" rx="2" fill="#ff9f1c"/><rect x="104" y="188" width="8" height="14" rx="2" fill="#ff9f1c"/>
+                            <circle cx="92" cy="208" r="2" fill="#ff9f1c"/><circle cx="108" cy="208" r="2" fill="#ff9f1c"/>
+                            <!-- side stripe, windbreaker style -->
+                            <path d="M46 176l8-14v30l-8 14z" fill="#00b8c9"/><path d="M154 176l-10-14v30l10 14z" fill="#ffe94e"/>
+                        <g class="shade">
+    <path d="M52 30h96l6 10v190H46V40z" fill="url(#sideLight)"/>
+    <ellipse cx="100" cy="40" rx="70" ry="34" fill="url(#spillPink)"/>
+    <rect x="56" y="38" width="88" height="26" rx="3" fill="url(#glass)"/>
+    <ellipse cx="100" cy="146" rx="62" ry="26" fill="url(#spillCyan)"/>
+    <rect x="60" y="72" width="80" height="62" rx="6" fill="url(#glass)" opacity=".6"/>
+    <circle cx="70" cy="136" r="2" fill="#fff"/><circle cx="103" cy="152" r="1.6" fill="#fff"/><circle cx="119" cy="148" r="1.6" fill="#fff"/><circle cx="135" cy="152" r="1.6" fill="#fff"/>
+    <ellipse cx="100" cy="196" rx="34" ry="22" fill="url(#spillOrange)"/>
+    <path d="M46 200h108v30H46z" fill="url(#rust)"/>
+    <path d="M148 30l6 10v190" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="6"/>
+    <path d="M52 30h96" stroke="#d9c4ff" stroke-opacity=".7" stroke-width="2"/>
+</g>
+                        </svg>
+                        <span class="spot-cta">Wander the gallery →</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="windbreaker" aria-hidden="true"></div>
+
+        <!-- ===== LOWER DECK: contact stickers, visitor counter + web badges, elsewhere links ===== -->
+        <div class="deck">
+            <section class="reach plastic" aria-labelledby="reach-me">
+                <h2 id="reach-me">Connect With Me Directly</h2>
                 <ul class="stickers">
-                    <li class="sticker-torn"><a class="sticker sticker--pink u-email" href="mailto:jacob@fluharty.link"
-                            rel="me">Email</a></li>
-                    <li><a class="sticker sticker--paper u-url" href="https://mastodon.social/@JMFlu"
-                            rel="me">Mastodon</a></li>
-                    <li><a class="sticker sticker--blue u-url" href="https://bsky.app/profile/fluharty.link"
-                            rel="me">Bluesky</a></li>
-                    <li><a class="sticker sticker--orange" href="https://garden.fluharty.link/feed.xml">RSS</a></li>
+                    <li><a class="sticker sticker--email u-email" href="mailto:jacob@fluharty.link" rel="me"><span>Email</span></a></li>
+                    <li><a class="sticker sticker--mastodon u-url" href="https://mastodon.social/@JMFlu" rel="me"><span>Mastodon</span></a></li>
+                    <li><a class="sticker sticker--bluesky u-url" href="https://bsky.app/profile/fluharty.link" rel="me"><span>Bluesky</span></a></li>
+                    <li><a class="sticker sticker--rss" href="https://garden.fluharty.link/feed.xml"><span>RSS</span></a></li>
                 </ul>
             </section>
 
-            <section class="elsewhere" aria-labelledby="elsewhere">
+            <section class="counter plastic has-screws" aria-label="Visitors and web stickers">
+                <!-- The odometer stays hidden until /api/hits sends a real number (main.js),
+                     so local previews simply don't show it. Never fake a number here. -->
+                <div class="hit-counter" hidden>
+                    <!-- DRAFT (Claude): heading -->
+                    <h2 id="counter-title">Visitors</h2>
+                    <!-- /DRAFT (Claude) -->
+                    <div class="odometer" id="hit-counter" role="img"></div>
+                    <!-- DRAFT (Claude): counter caption -->
+                    <p>visits in the last 30 days</p>
+                    <!-- /DRAFT (Claude) -->
+                </div>
+                <!-- DRAFT (Claude): heading + the four badge words (No frameworks, No cookies here, IndieWeb, Best viewed after dark) -->
+                <h2 class="badges-title">Web stickers</h2>
+                <ul class="badges">
+                    <li><a href="/links"><img src="/buttons/fluharty-alley-88x31.png" width="88" height="31" alt="Fluharty Alley (AI-generated: drawn by Claude as code)"></a></li>
+                    <li><span class="badge badge--html">No frameworks</span></li>
+                    <li><span class="badge badge--cookies">No cookies here</span></li>
+                    <li><span class="badge badge--indieweb">IndieWeb</span></li>
+                    <li><span class="badge badge--dark">Best viewed after dark</span></li>
+                </ul>
+                <!-- /DRAFT (Claude) -->
+            </section>
+
+            <section class="elsewhere plastic" aria-labelledby="elsewhere">
                 <h2 id="elsewhere">If I am not in the alley, look for me at:</h2>
                 <ul>
-                    <li><a class="u-url" href="https://www.youtube.com/@bearlyontopic" rel="me">YouTube</a></li>
-                    <li><a class="u-url" href="https://tiktok.com/@bearlyinahurry" rel="me">TikTok</a></li>
-                    <li><a class="u-url" href="https://www.reddit.com/user/RazorCub/" rel="me">Reddit</a></li>
-                    <li><a class="u-url" href="https://www.goodreads.com/user/show/35824283-jacob-fluharty"
-                            rel="me">Goodreads</a></li>
-                    <li><a href="https://discord.gg/zXwhyJqx9W">Discord</a></li>
-                    <li><a class="u-url" href="https://t.me/bearlyinahurry" rel="me">Telegram</a></li>
+                    <li><a class="hc u-url" href="https://www.youtube.com/@bearlyontopic" rel="me">YouTube</a></li>
+                    <li><a class="hc u-url" href="https://tiktok.com/@bearlyinahurry" rel="me">TikTok</a></li>
+                    <li><a class="hc u-url" href="https://www.reddit.com/user/RazorCub/" rel="me">Reddit</a></li>
+                    <li><a class="hc u-url" href="https://www.goodreads.com/user/show/35824283-jacob-fluharty" rel="me">Goodreads</a></li>
+                    <li><a class="hc" href="https://discord.gg/zXwhyJqx9W">Discord</a></li>
+                    <li><a class="hc u-url" href="https://t.me/bearlyinahurry" rel="me">Telegram</a></li>
                 </ul>
             </section>
+        </div>
 
-            <nav class="webring" aria-label="IndieWeb Webring">
-                <a href="https://xn--sr8hvo.ws/previous" aria-label="Previous site in the IndieWeb Webring">←</a>
-                <span>An <a href="https://xn--sr8hvo.ws">IndieWeb Webring</a> <span
-                        aria-hidden="true">🕸💍</span></span>
-                <a href="https://xn--sr8hvo.ws/next" aria-label="Next site in the IndieWeb Webring">→</a>
-            </nav>
-        </main>
+        <!-- ===== WEBRING: must stay on the homepage (the ring checks for it here) ===== -->
+        <nav class="webring" aria-label="IndieWeb Webring">
+            <a href="https://xn--sr8hvo.ws/previous" aria-label="Previous site in the IndieWeb Webring">←</a>
+            <span>An <a href="https://xn--sr8hvo.ws">IndieWeb Webring</a> <span aria-hidden="true">🕸💍</span></span>
+            <a href="https://xn--sr8hvo.ws/next" aria-label="Next site in the IndieWeb Webring">→</a>
+        </nav>
+    </main>
 
-        <footer class="xerox">
-            
-            <data class="p-note" value="Thanks for visiting The Alley, my little slice of the internet where I get to be the underdeveloped millenial multipotentialite stuck somewhere between 1996 and 2007 I am deep in my soul. I write on a wide range of topics and invite you to be a contributing partner in my experiment to learn in public via the digital garden."></data>
-            
-            <p class="hit-counter" hidden><span class="counter-digits" id="hit-counter" role="img"></span> visits</p>
-            <p>© <span id="year">2026</span> <span class="p-name">Jacob "Cubby" Fluharty</span><data class="u-url u-uid"
-                    value="https://fluharty.link/"></data><data class="u-photo"
-                    value="https://fluharty.link/AvatarProfilePhoto.png"></data> · <a href="/slashes">Slash Gallery</a>
-                · <a href="/privacy">Privacy</a></p>
-        </footer>
-    </div>
+    <footer class="xerox">
+        <data class="p-note" value="Thanks for visiting The Alley, my little slice of the internet where I get to be the underdeveloped millenial multipotentialite stuck somewhere between 1996 and 2007 I am deep in my soul. I write on a wide range of topics and invite you to be a contributing partner in my experiment to learn in public via the digital garden."></data>
+        <p>© <span id="year">2026</span> <span class="p-name">Jacob "Cubby" Fluharty</span><data class="u-url u-uid"
+                value="https://fluharty.link/"></data><data class="u-photo"
+                value="https://fluharty.link/AvatarProfilePhoto.png"></data> · <a href="/slashes">Slash Gallery</a>
+            · <a href="/privacy">Privacy</a></p>
+    </footer>
+</div>
 
-    <script src="/js/main.js"></script>
+<script src="/js/main.js"></script>
 </body>
-
 </html>

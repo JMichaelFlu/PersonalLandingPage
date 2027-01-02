@@ -1,15 +1,24 @@
-/* fluharty.link — interactive bits. Vanilla JS, no hurry. */
+/* fluharty.link — interactive bits. Vanilla JS, no hurry.
+   Map of this file:
+     1. current year in the footer
+     2. hit counter (real numbers from /api/hits, or nothing)
+     3. LED marquee pause button (homepage)
+     4. intro words and alley objects light each other up (homepage)
+     5. spray splat on click (every page)
+   Party mode and the Hypercolor strips were retired in the 2027 redesign. */
 (function () {
     'use strict';
 
     var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var CAN = ['var(--pink)', 'var(--cyan)', 'var(--lime)', 'var(--yellow)', 'var(--orange)', 'var(--purple)'];
 
-    /* ---------- current year ---------- */
+    /* ---------- 1. current year ---------- */
     var yearEl = document.getElementById('year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-    /* ---------- hit counter: real totals from Cloudflare Web Analytics, via /api/hits ---------- */
+    /* ---------- 2. hit counter: real totals from Cloudflare Web Analytics, via /api/hits ----------
+       The homepage shows it as a big odometer, subpages as a small one in the footer.
+       Both are an element with id="hit-counter" inside a wrapper that starts out
+       hidden; the wrapper only appears when a real number comes back. */
     // the old counter kept a per-browser count; clear it out (remove this line after mid-2027)
     try { localStorage.removeItem('flu-visits'); } catch (e) { /* storage blocked: nothing stored either */ }
 
@@ -20,8 +29,9 @@
             .then(function (data) {
                 // no number, no counter: never show a made-up one
                 if (!data || typeof data.visits !== 'number' || data.visits < 0) return;
-                counterEl.setAttribute('aria-label', String(data.visits));
-                String(data.visits).padStart(7, '0').split('').forEach(function (d) {
+                counterEl.setAttribute('aria-label', data.visits + ' visits');
+                // CHANGE THIS: 6 = how many odometer wheels (leading zeros fill the rest)
+                String(data.visits).padStart(6, '0').split('').forEach(function (d) {
                     var b = document.createElement('b');
                     b.textContent = d;
                     counterEl.appendChild(b);
@@ -31,7 +41,49 @@
             .catch(function () { /* offline or no counter here (local preview, cPanel): stay hidden */ });
     }
 
-    /* ---------- spray splat on click ---------- */
+    /* ---------- 3. LED marquee: pause button ----------
+       Anything that moves for more than 5 seconds needs a way to stop it.
+       With reduced motion on, the sign simply stands still and the button hides. */
+    var led = document.getElementById('led');
+    if (led) {
+        var ledBtn = led.querySelector('.led-pause');
+        if (reducedMotion) {
+            led.classList.add('is-paused');
+            ledBtn.hidden = true;
+        } else {
+            ledBtn.addEventListener('click', function () {
+                var paused = led.classList.toggle('is-paused');
+                ledBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+                ledBtn.textContent = paused ? '▶ Play' : '❚❚ Pause';
+            });
+        }
+    }
+
+    /* ---------- 4. the intro's place names and the alley objects light each other up ----------
+       Anything with the same data-spot="..." value lights up together
+       (garden, now, stream, slashes). */
+    var spots = document.querySelectorAll('[data-spot]');
+    function light(name, on) {
+        spots.forEach(function (el) {
+            if (el.getAttribute('data-spot') === name) el.classList.toggle('is-lit', on);
+        });
+    }
+    spots.forEach(function (el) {
+        var name = el.getAttribute('data-spot');
+        ['mouseenter', 'focus'].forEach(function (ev) {
+            el.addEventListener(ev, function () { light(name, true); });
+        });
+        ['mouseleave', 'blur'].forEach(function (ev) {
+            el.addEventListener(ev, function () { light(name, false); });
+        });
+    });
+
+    /* ---------- 5. spray splat on click ----------
+       Click anywhere that isn't a link, button or form field and a paint splat
+       appears, then fades. Off under reduced motion.
+       CHANGE THIS: the spray can colors (the windbreaker colors from style.css). */
+    var CAN = ['#ff2e88', '#00b8c9', '#ffe94e', '#a8ff3e', '#ff9f1c', '#8d5cff'];
+
     function makeSplat(x, y) {
         if (reducedMotion) return;
         var color = CAN[Math.floor(Math.random() * CAN.length)];
@@ -56,87 +108,8 @@
     }
 
     document.addEventListener('click', function (e) {
-        // don't splat on interactive elements — let links be links
-        if (e.target.closest('a, button, input, textarea, select, label, .hyper-strip')) return;
+        // don't splat on interactive elements: let links be links
+        if (e.target.closest('a, button, input, textarea, select, label')) return;
         makeSplat(e.clientX, e.clientY);
     });
-
-    /* ---------- hypercolor strips: heat follows your finger ---------- */
-    document.querySelectorAll('.hyper-strip').forEach(function (strip) {
-        function heat(e) {
-            var r = strip.getBoundingClientRect();
-            strip.classList.add('is-hot');
-            strip.style.setProperty('--hx', (e.clientX - r.left) / r.width * 100 + '%');
-            strip.style.setProperty('--hy', (e.clientY - r.top) / r.height * 100 + '%');
-        }
-        function cool() {
-            // the CSS transition drifts the spot back to its resting place
-            strip.classList.remove('is-hot');
-            strip.style.removeProperty('--hx');
-            strip.style.removeProperty('--hy');
-        }
-        strip.addEventListener('pointermove', heat);
-        strip.addEventListener('pointerdown', heat);
-        strip.addEventListener('pointerleave', cool);
-        strip.addEventListener('pointercancel', cool);
-    });
-
-    /* ---------- party mode ---------- */
-    var PARTY_EMOJI = ['🎨', '📻', '💾', '📼', '✨', '🧢', '🛹', '💿'];
-    var partyTimer = null;
-    var partyEnd = null;
-
-    function dropEmoji() {
-        var drop = document.createElement('span');
-        drop.className = 'party-drop';
-        drop.textContent = PARTY_EMOJI[Math.floor(Math.random() * PARTY_EMOJI.length)];
-        drop.style.left = Math.random() * 100 + 'vw';
-        drop.style.animationDuration = 2.5 + Math.random() * 2.5 + 's';
-        document.body.appendChild(drop);
-        setTimeout(function () { drop.remove(); }, 5200);
-    }
-
-    function toggleParty() {
-        if (reducedMotion) return;
-        var on = document.documentElement.classList.toggle('party');
-        if (on) {
-            partyTimer = setInterval(dropEmoji, 220);
-            // parties that never end are just chores
-            partyEnd = setTimeout(toggleParty, 12000);
-        } else {
-            clearInterval(partyTimer);
-            clearTimeout(partyEnd);
-            partyTimer = partyEnd = null;
-        }
-    }
-
-    // konami code: up up down down left right left right b a
-    var KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
-        'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
-    var keyBuffer = [];
-    document.addEventListener('keydown', function (e) {
-        // ignore bare modifiers (Shift, CapsLock...) so B/A work in any case
-        if (e.key.length > 1 && e.key.indexOf('Arrow') !== 0) return;
-        keyBuffer.push(e.key.length === 1 ? e.key.toLowerCase() : e.key);
-        if (keyBuffer.length > KONAMI.length) keyBuffer.shift();
-        if (keyBuffer.join(',') === KONAMI.join(',')) {
-            keyBuffer = [];
-            toggleParty();
-        }
-    });
-
-    // triple-click the wordmark
-    var wordmark = document.getElementById('wordmark');
-    if (wordmark) {
-        var clicks = 0, clickTimer = null;
-        wordmark.addEventListener('click', function () {
-            clicks++;
-            clearTimeout(clickTimer);
-            clickTimer = setTimeout(function () { clicks = 0; }, 500);
-            if (clicks >= 3) {
-                clicks = 0;
-                toggleParty();
-            }
-        });
-    }
 })();

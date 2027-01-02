@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Jacob Fluharty's personal site: a small front door to the digital garden and the now page, plus his IndieWeb identity (h-card, `rel="me"`). Not a bio page. The look is **Alley Neon**: wheatpaste posters on a concrete wall, hanging neon bar signs, and a Hypercolor strip you can rub.
+Jacob Fluharty's personal site: a small front door to the digital garden and the now page, plus his IndieWeb identity (h-card, `rel="me"`). Not a bio page. The look is **arcade after dark** (since 2027; Alley Neon before it): The Alley at night on blacklight arcade carpet, hanging neon signs, see-through Atomic Purple plastic panels, windbreaker color blocks, and a brick alley with four doors.
 
 **Live Site:** https://fluharty.link
 **Digital Garden:** https://garden.fluharty.link (Obsidian-powered, external; planned move to Quartz with this site's look)
@@ -11,7 +11,7 @@ Jacob Fluharty's personal site: a small front door to the digital garden and the
 
 ## Site Structure
 
-1. **index.html** (`/`): "Fluharty Alley" neon sign, three poster doors (Garden, Now, and Slash Gallery running full width under them on desktop), Hypercolor strip, "reach me" stickers, "find me elsewhere" list, IndieWeb Webring strip, xerox footer. Carries the h-card and JSON-LD Person data.
+1. **index.html** (`/`): LED marquee (pausable), "Fluharty Alley" neon sign, the intro in an RPG-style plastic text box with the school photo, the brick alley with four spots (garden gate, Now newspaper box, Stream TV marked coming soon, Slash Gallery arcade cabinet), a windbreaker divider, then the lower deck (contact stickers, odometer hit counter + 88x31 badges, "elsewhere" list), IndieWeb Webring strip, footer. Carries the h-card and JSON-LD Person data.
    - The `<body class="h-card">` is the representative h-card (its `u-url u-uid` is the homepage). The IndieWeb Webring builds Jacob's profile from it: `p-name` (footer), `p-note` (the tagline), `u-photo` (a `<data>` pointing at AvatarProfilePhoto.png, Jacob's avatar portrait from December 2026; the JSON-LD `image` uses the same file). To change the photo, replace AvatarProfilePhoto.png with another square image under the same name, resized to 400x400 and kept small (it is a 256-color PNG, about 47 KB; the original upload was 1024x1024 and 1.5 MB). Changing any of these means re-signing in at the ring so it re-reads the profile.
 2. **now.html** (`/now`): Life, Reading, Listening, Working On. Update the `page-stamp` date when editing, and keep the `<time datetime="YYYY-MM-DD">` attribute matching the visible date: search engines (and the planned feed) read the attribute, not the text.
 3. **colophon.html** (`/colophon`): stack, hosting, AI help, look, palette, type + licenses, privacy, accessibility, page weight, IndieWeb bits, and a one-line pointer to /changelog. Re-check facts there whenever hosting, fonts, analytics, or page weight change.
@@ -28,49 +28,47 @@ Clean URLs come from the host (see Hosting). Always link internally as `/now`, n
 
 ---
 
-## Design System: Alley Neon
+## Design System: arcade after dark (2027)
 
-Two modes share one palette:
-- **The wall** (homepage): loud. Tilted torn posters, tape, stickers, neon.
-- **The page** (now, colophon, privacy, 404, and later the garden): calm. One hanging neon title sign, a thin Hypercolor strip, then a straight paper `.sheet` for reading.
+One kit on every page (public/css/style.css, with a numbered map at the top). Rule: each slash page may add at most ONE guest style of its own (/links keeps the cassette; pixel art is saved for a later page). Torn paper and the Hypercolor strip are retired as defaults.
 
 ### Colors (CSS vars in public/css/style.css :root)
-- Wall: `--concrete #1f1d1b`, `--concrete-hi`, `--concrete-lo`, `--wire #5c5762`, `--shadow #0b0a0a`
-- Paper: `--ink #141210`, `--paper #ece6d6`, `--sheet #f1ece0`, `--paper-dim`, `--paper-rule`, `--muted`, `--tape`
-- Spray + neon: `--poster-lime #c6ff00`, `--pink #ff2e88`, `--pink-deep #a8004a` (links on paper), `--neon-pink #ff3fa4`, `--cyan #00e5ff`, `--neon-lime #a8ff3e`, `--blue #5ad1ff`, `--orange #ff9f1c`, `--yellow #ffe94e` (focus rings)
-- Hypercolor fabric: `--hc-violet`, `--hc-purple`, `--hc-magenta`
+- Night `--night #0b0818`, `--wire #5c5762`
+- Windbreaker: `--wb-pink #ff2e88`, `--wb-teal #00b8c9`, `--wb-purple #6a2bd9`, `--wb-yellow #ffe94e`, `--wb-lime #a8ff3e`, `--wb-orange #ff9f1c`, `--wb-blue #3a7bff`; `--wb-stripe` is the multi-color stripe used under headings and headers
+- Neon: `--neon-pink #ff3fa4`, `--neon-lime #a8ff3e`, `--cyan #00e5ff`; `--focus #ffe94e` (focus rings)
+- Plastic: `--plastic`, `--plastic-edge`, `--plastic-shadow`; text `--text #f5efff`, `--text-dim #d6c8f0`
+- Paper (labels only: cassette, cartridge stickers): `--ink`, `--paper`, `--paper-rule`, `--shadow`
+- Art files in public/img: carpet.svg, bricks.svg, lasers.svg (drawn by Claude as code), school-photo-cutout.png
 
 ### Type (self-hosted in public/fonts, licenses in public/fonts/licenses)
-- **Tilt Neon**: neon tube block letters (signs, badges)
-- **Neonderthaw**: neon tube script ("Fluharty")
-- **Rubik Dirt**: poster titles and sheet headings. Subset to basic Latin; still ~200 KB because the grit is in the glyphs
-- **Permanent Marker**: kickers, tags, captions
-- **Work Sans** 400 / 400 italic / 600: everything you actually read
-- Rubik Dirt and Neonderthaw are subset with `pyftsubset` to U+0020-007E plus ’ — →. Add characters there if a heading needs them.
+- **Tilt Neon**: signs and every heading, in caps (no mixed heading fonts)
+- **Neonderthaw**: only the word "Fluharty". Subset with `pyftsubset` to U+0020-007E plus ’ — →
+- **Permanent Marker**: contact stickers, graffiti, cartridge buttons only
+- Body: Georgia / Times (system serif, no file). Badges and tiny buttons: Verdana
+- Rubik Dirt and Work Sans were removed in 2027.
 
 ### Components
-- `.neon-sign`: hanging sign. Near-white `border` = hot tube core, colored `box-shadow` = glow, `::before`/`::after` = the two wires. `--pink` variant for page titles. Inside: `h1 > .neon-script` / `.neon-block` (`--long` for 8-letter titles so they fit a phone). One letter wrapped in `.flicker`.
-- `.poster` > `.poster-card` (the link, torn via `clip-path`), `.tape`, `.neon-badge`. `clip-path` hides the card's own focus outline, so `.poster:focus-within` draws it.
-- `.hyper` > `.hyper-strip` (`--thin` on pages): heat spot position is `--hx`/`--hy`, registered with `@property` so it drifts back when it cools. Whole block is `aria-hidden`; no text ever sits on the gradient.
-- `.stickers` > `.sticker--pink|paper|blue|orange`. `.sticker-torn` wraps a torn one: drop shadow and focus outline live on the `<li>` because `clip-path` eats them on the link.
-- `.elsewhere`: plain link list with slash separators.
-- `.mixtape` (links page): `.cassette` (about the 100:64 shape of a real tape: `.screw`s, `.cassette-label` with stripes, `.cassette-window` with two `.reel`s, `.cassette-foot`) over `.tracklist` > `.side` (two columns from 760px). Never `.tape`: that is the masking tape on posters. Reels spin on hover, off under reduced motion. A tear-off flyer (tabs along the bottom) was mocked up too and Jacob wants it for another page later.
+- `.neon-sign`: hanging sign. Near-white `border` = hot tube core, colored `box-shadow` = glow, `::before`/`::after` = the two wires. `--pink` variant for page titles. Inside: `h1 > .neon-script` / `.neon-block` (`--long` for 8-letter titles). One letter wrapped in `.flicker`.
+- `.plastic` (homepage) and `.sheet` / `.note` (subpages) share the see-through plastic look; subpage panels always get two screw heads (`::before`/`::after`), homepage ones need `.has-screws`.
+- `.led` (homepage marquee): text written twice in `.led-track` (second copy `aria-hidden`) for a seamless loop; `.led-pause` button; stands still and hides the button under reduced motion.
+- `.intro` + `.speaker` (yellow name tag) + `.portrait` (PICTURE DAY: school photo on the laser backdrop). `.place[data-spot]` words in the intro and `.spot[data-spot]` objects light each other up (`.is-lit`, main.js).
+- `.alley`: bricks, inline `svg.graffiti` (each piece a nested `<svg x y>` with the `#spray` filter from the shared `<svg class="defs">` at the top of index.html), `.string-lights`, `.spots` > `.spot` (sign, inline SVG drawing with a `<g class="shade">` lighting layer, `.spot-cta` pill). The Stream is a `div`, not a link, until it exists.
+- `.deck`: `.reach` (`.sticker--email|mastodon|bluesky|rss`: windbreaker stripes, word on a dark patch), `.counter` (`.hit-counter` > `.odometer#hit-counter`, plus `.badges`), `.elsewhere`.
 - `.webring` (homepage, just above the footer): the ring's required ← / "An IndieWeb Webring 🕸💍" / → links, from the ring's own snippet plus aria-labels on the arrows. The ring must see it on the homepage, so never move it to another page. The prev/next links work out where you are from the Referer, so don't add `rel="noreferrer"` or a no-referrer policy.
-- `.xerox` (homepage footer), `.page-footer` (subpages).
-- `.page-header` > `.back-link`, `.neon-sign--pink`, `.page-stamp`; then `.sheet` with `section`s.
-- `.notes` > `section.note` (now page and /links): each section is its own torn wheatpaste note. The paper is `::before` (torn with `clip-path`) and the tape is `::after`, so the tear never clips the tape. All notes are light paper (paper/sheet alternating) with ink text; the color is the tape, cycling lime, pink, cyan, orange. Saturated backgrounds behind long reading text were tried and rejected. Short notes can take colored paper like the homepage posters: `.note--lime`, `.note--orange`, `.note--pink` (links turn ink, tape turns plain).
+- `.page-header` > `.back-link` (pill), `.neon-sign--pink`, `.page-stamp` (a `<time>` in it becomes the orange camera date stamp); the header's `::after` is the thin windbreaker stripe. Then one `.sheet` with `section`s, or `.notes` > `.note` panels. `.note h3::after` is the windbreaker stripe under small headings (`--stripe-length` / `--stripe-height`, Jacob's to play with).
+- `/slashes`: `.carts` > `.cart.cart--COLOR` (handheld-style cartridge: square top-right notch via `clip-path`, `.grip` with four grooves and a center plate reading "Fluharty Alley", `.label` with grey side bars from `data-serial` and "THIS SIDE OUT"). No Nintendo names, logos or serial formats. Planned pages are `div.cart.cart--soon`.
+- `.mixtape` (links page, its guest style): `.cassette` (`.screw`s, `.cassette-label`, `.cassette-window` with two `.reel`s, `.cassette-foot`) over `.tracklist` > `.side`. Reels spin on hover, off under reduced motion.
+- `.xerox`: the footer on every page (subpages carry a small `.hit-counter` odometer too).
 
 ### Responsive layout
-Mobile first: one narrow column. Breakpoints at the end of style.css:
-- `min-width: 760px`: subpages widen to 760px.
-- `min-width: 960px`: wall widens to 1080px. Homepage posters sit side by side, stickers and "elsewhere" share a row, xerox footer goes horizontal. Reading pages (colophon, privacy) cap at 820px for line length. `.page--wide` (now page) goes 1080px with notes in two masonry columns (CSS `columns`; notes are `inline-flex` so a note and its tape never split across columns).
+Mobile first: one narrow column. Breakpoints near the end of style.css: 560px (spots 2 across), 760px (intro photo beside text, mixtape sides side by side), 960px (spots 4 across, deck in two columns, reading pages 820px, `.page--wide` 1080px with /now's first panel tall on the left).
 
 ## JavaScript (public/js/main.js, vanilla, IIFE)
-- Spray-splat effect on click (skips links, buttons, form fields and the Hypercolor strip)
-- Hypercolor strips: pointer sets `--hx`/`--hy`; leaving or cancelling removes them so the CSS transition cools it back
-- Hit counter: fetches `/api/hits` (see Pages Function below) and shows visits in the last 30 days. The `<p class="hit-counter">` stays `hidden` unless a real number comes back, so local preview and cPanel simply don't show it. Never fake a number or a starting offset. The old version (until November 2026) kept a per-browser count in `localStorage`: consent trouble under EU ePrivacy rules, and it only counted your own visits. main.js still deletes that old `flu-visits` key; remove that line (and its sentence in privacy.html) after mid-2027.
-- Party mode: Konami code or triple-click the neon sign (`#wordmark`). Toggles `.party` on `<html>` (NOT `<body>`: a filter on body re-anchors every fixed layer). Hue-rotate + emoji rain, auto-ends after 12s.
-- Motion (flicker, party, transitions, the cool-down drift) is off under `prefers-reduced-motion`
+- Hit counter: fetches `/api/hits` (see Pages Function below) and shows visits in the last 30 days as odometer wheels inside `#hit-counter`; its wrapper stays `hidden` unless a real number comes back, so local preview and cPanel simply don't show it. Never fake a number or a starting offset. main.js still deletes the old `flu-visits` localStorage key; remove that line (and its sentence in privacy.html) after mid-2027.
+- LED marquee pause button; intro words and alley objects light each other up (`data-spot`).
+- Spray-splat effect on click (skips links, buttons, form fields).
+- Party mode and the Hypercolor strips were retired in 2027.
+- Motion (flicker, marquee, TV static, splats, transitions) is off under `prefers-reduced-motion`.
 
 ---
 
@@ -112,6 +110,7 @@ Mobile first: one narrow column. Breakpoints at the end of style.css:
 │   ├── css/style.css        # all styles
 │   ├── js/main.js           # all interactions
 │   ├── fonts/               # self-hosted woff2 + licenses/
+│   ├── img/                 # redesign art: carpet, bricks, lasers (SVG), school-photo cutout
 │   ├── favicon.svg          # orange neon bear on a grid sign (Jacob's, December 2026); SVG wrapping pictures shrunk to 256 px
 │   ├── apple-touch-icon.png # 180x180 PNG rendered from favicon.svg, for phone home screens
 │   ├── AvatarProfilePhoto.png # 400x400 profile photo (h-card u-photo, JSON-LD image, IndieWeb Webring profile)
@@ -133,12 +132,12 @@ Mobile first: one narrow column. Breakpoints at the end of style.css:
 - ❌ No frameworks, no build tools: keep it plain files
 - ❌ Don't remove accessibility: skip links, `prefers-reduced-motion` guards, semantic markup, focus styles
 - ❌ Don't duplicate digital-garden content here: garden.fluharty.link is the single source of truth for notes/essays
-- ❌ No text on the Hypercolor gradient, no glossy plastic buttons (tried in exploration, rejected)
-- ✅ New pages: `public/name.html`, served at `/name`. Copy the head and the `.wall.page` body skeleton from now.html (Tilt Neon preload, OG tags with absolute canonical, neon title sign, thin Hypercolor strip, `.sheet`, footer with `/privacy` link, and the `rel="webmention"` link under the stylesheet). Add it to sitemap.xml.
+- ❌ No glossy plastic buttons, no text on busy gradients, no Nintendo or other brand marks in the art
+- ✅ New pages: `public/name.html`, served at `/name`. Copy the head and the `.wall.page` body skeleton from now.html (Tilt Neon preload, OG tags with absolute canonical, neon title sign, `.sheet` or `.notes`, footer with `/privacy` link, and the `rel="webmention"` link under the stylesheet). Add it to sitemap.xml.
 - ✅ Keep the voice: unpolished, funny, authentic
 - ✅ Copy Claude writes (anything visible that speaks as Jacob, plus meta/OG descriptions Jacob owes) is wrapped in `<!-- DRAFT (Claude): what it is -->` ... `<!-- /DRAFT (Claude) -->` so he can search for it. Remove the pair when he rewrites it. /privacy is AI-led on purpose and carries one note instead. Jacob likes liberal code comments while he learns: explain sections and "change this" spots.
 - ✅ Add images under their final name and real format. Renaming in GitHub's web editor broke two in late 2026: a WebP renamed to favicon.svg, and social-preview.jpg saved as a 2-byte file. Changing an extension does not convert a file.
-- ✅ Test party mode + reduced motion after touching main.js or animations
+- ✅ Test reduced motion, the keyboard and a phone width after touching main.js or animations
 - ✅ **Jacob does the hands-on work by default, everywhere.** Jacob describes what he wants; Claude writes the first version of anything new and walks him through it. From then on, Claude teaches and Jacob does: which file, where, what to change, and why. In areas new to him (JavaScript, the Pages Functions, Cloudflare settings, DNS) Claude goes slower and explains more, but he still makes the change. Claude makes changes itself only when Jacob says so ("just do it"). For anything hard to undo, like DNS records, Claude explains the change and what could break before Jacob makes it, and checks it afterward.
 
 ## Working Across Sessions
@@ -164,11 +163,12 @@ Status: **next** (agreed, not started), **later** (agreed, waiting on something)
 - **later: /guestbook and /podroll** (coming-soon card for /podroll; guestbook is its own slash page, decided 2026-12-24, not part of /hello). No order: Jacob picks slash pages as he feels led. His full wish list is the vault note `08 Areas/Web Dev/Slash Pages For Alley.md`.
 - **idea: photo stream** (December 2026; plan: photo-stream-plan in Drive, 02 Areas/web-development, which suggests parking it in Someday Maybe until /hello and /then ship; Jacob hasn't decided). POSSE: post on fluharty.link first, then share to Mastodon and Bluesky. The page and feed are easy; the hard part is posting from a phone quickly, with resizing and location data stripped.
 - **ideas** (all in Someday Maybe): our own webring (not before a year of being in others); custom SVG neon lettering for the wordmark; an alley homepage (the alley illustration with real links on its doors; after the design freeze, assessed December 2026: phones need stacked crops because the Garden and Now doors sit at opposite edges, and the image needs its hand rework and /ai alt note first).
-- **next: 2027 redesign, "arcade after dark"** (mockups in the project files folder homepage-90s-mockup/, January 2027). Settled with Jacob: keep The Alley concept, the neon signs and his copy; blacklight arcade-carpet background; see-through Atomic Purple plastic panels replace torn paper as the default box; serif body text (Georgia/Times), Tilt Neon caps for every heading, Permanent Marker only on the contact stickers; windbreaker color blocks for accents and dividers; one laser moment (the school-photo avatar on the homepage). Homepage: the intro sits in an RPG-style text box, and a brick alley wall with spray graffiti holds four shaded-and-lit objects (garden gate, Now newspaper box, Stream TV with static, Slash Gallery arcade cabinet); place names in the intro light up their objects and back. Plus one pausable LED marquee, an odometer hit counter (same /api/hits data, no privacy change), 88x31 badges, and the spray splats. Party mode and the Hypercolor strip are retired. /slashes becomes game cartridges. Rule: every page shares the kit, and each slash page may add at most ONE guest style (e.g. /links keeps the cassette; pixel art is saved for a later page). Later: a boombox music player (silent until play), a hidden Dancing Baby, a new site-wide social preview (one image, not per page).
+- **in progress: 2027 redesign, "arcade after dark"** (vault: `05 Projects/Arcade After Dark Redesign.md`; built on a branch in January 2027, live when Jacob merges) (mockups in the project files folder homepage-90s-mockup/, January 2027). Settled with Jacob: keep The Alley concept, the neon signs and his copy; blacklight arcade-carpet background; see-through Atomic Purple plastic panels replace torn paper as the default box; serif body text (Georgia/Times), Tilt Neon caps for every heading, Permanent Marker only on the contact stickers; windbreaker color blocks for accents and dividers; one laser moment (the school-photo avatar on the homepage). Homepage: the intro sits in an RPG-style text box, and a brick alley wall with spray graffiti holds four shaded-and-lit objects (garden gate, Now newspaper box, Stream TV with static, Slash Gallery arcade cabinet); place names in the intro light up their objects and back. Plus one pausable LED marquee, an odometer hit counter (same /api/hits data, no privacy change), 88x31 badges, and the spray splats. Party mode and the Hypercolor strip are retired. /slashes becomes game cartridges. Rule: every page shares the kit, and each slash page may add at most ONE guest style (e.g. /links keeps the cassette; pixel art is saved for a later page). Later: a boombox music player (silent until play), a hidden Dancing Baby, a new site-wide social preview (one image, not per page).
 - **mostly done: consistent subpage footers** (December 2026). Every page's footer now reads "© 2026 Jacob Fluharty · Slash Gallery · Privacy". Still uneven, Jacob's call: the back-link text ("Back to the Alley" on most pages, "back to the alley" on /links and /privacy, "Head back to the alley" on /colophon).
 - **done: IndieWeb Webring** (November 2026): Jacob signed in with GitHub as the authenticator; strip on the homepage. Other rings and other people's 88x31 buttons can follow.
 
 ## Version History
+- **v5.0** (January 2027): "arcade after dark" redesign: carpet, plastic panels, brick alley homepage with four objects, LED marquee, odometer counter, /slashes cartridges; party mode, Hypercolor, Rubik Dirt and Work Sans retired
 - **v4.15** (January 2027): webmentions: every page advertises the webmention.io endpoint the garden already uses
 - **v4.14** (January 2027): /then, the archive of past now page updates (entries for 2026-11-12 and 2026-12-02); its /slashes card becomes a link
 - **v4.13** (December 2026): /changelog page; the changelog moves off the colophon (one torn note per month)
